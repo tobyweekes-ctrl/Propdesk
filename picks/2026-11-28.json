@@ -4018,5 +4018,35 @@
    "under": 1.8333333333333335,
    "at": "2026-11-29T01:14:31.506Z"
   }
+ },
+ "2581018|pts|DraftKings|7.5": {
+  "date": "2026-11-28",
+  "gameId": "401910050",
+  "tipoff": "2026-11-29T01:30Z",
+  "playerId": "2581018",
+  "name": "Kentavious Caldwell-Pope",
+  "team": "PHI",
+  "opp": "HOU",
+  "home": false,
+  "stat": "pts",
+  "line": 7.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 2.05,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.5028662071908115,
+  "edge": 0.04558582211259249,
+  "ev": 0.030875724741163624,
+  "minutes": 28.60777107573709,
+  "projection": 8.510884850302153,
+  "recommended": false,
+  "firstSeen": "2026-11-29T01:44:31.149Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 2.05,
+   "at": "2026-11-29T01:44:31.149Z"
+  }
  }
 }
