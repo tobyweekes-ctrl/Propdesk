@@ -2336,7 +2336,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "3936099|reb|DraftKings|3.5": {
@@ -2366,7 +2366,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4065778|ra|DraftKings|5.5": {
@@ -2396,7 +2396,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.05,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4066436|reb|DraftKings|3.5": {
@@ -2426,7 +2426,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.05,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4066648|pts|DraftKings|13.5": {
@@ -2456,7 +2456,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4396907|ra|DraftKings|8.5": {
@@ -2484,9 +2484,9 @@
   "recommended": true,
   "firstSeen": "2026-11-29T21:17:47.429Z",
   "close": {
-   "over": 1.7272727272727273,
-   "under": 2,
-   "at": "2026-11-29T22:45:58.879Z"
+   "over": 1.6666666666666665,
+   "under": 2.05,
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4709138|pts|DraftKings|16.5": {
@@ -2516,7 +2516,7 @@
   "close": {
    "over": 1.9523809523809523,
    "under": 1.8,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4897262|fg3m|DraftKings|0.5": {
@@ -2546,7 +2546,7 @@
   "close": {
    "over": 1.4444444444444444,
    "under": 2.625,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "5254165|pts|DraftKings|8.5": {
@@ -2574,9 +2574,9 @@
   "recommended": true,
   "firstSeen": "2026-11-29T21:17:47.429Z",
   "close": {
-   "over": 2,
-   "under": 1.7272727272727273,
-   "at": "2026-11-29T22:45:58.879Z"
+   "over": 1.9523809523809523,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "5254165|pa|DraftKings|10.5": {
@@ -2606,7 +2606,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "3155942|reb|DraftKings|11.5": {
@@ -2666,7 +2666,7 @@
   "close": {
    "over": 1.6153846153846154,
    "under": 2.1,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4397002|fg3m|DraftKings|2.5": {
@@ -2696,7 +2696,7 @@
   "close": {
    "over": 2.25,
    "under": 1.5714285714285714,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431671|ast|DraftKings|3.5": {
@@ -2726,7 +2726,7 @@
   "close": {
    "over": 1.7272727272727273,
    "under": 1.9523809523809523,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431679|pts|DraftKings|6.5": {
@@ -2756,7 +2756,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.9090909090909092,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431679|pr|DraftKings|11.5": {
@@ -2786,7 +2786,7 @@
   "close": {
    "over": 1.8,
    "under": 1.9090909090909092,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4432847|ast|DraftKings|3.5": {
@@ -2816,7 +2816,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.1,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4433247|fg3m|DraftKings|1.5": {
@@ -2846,7 +2846,7 @@
   "close": {
    "over": 2,
    "under": 1.7272727272727273,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4594327|reb|DraftKings|4.5": {
@@ -2876,7 +2876,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.1,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4873138|ast|DraftKings|1.5": {
@@ -4136,7 +4136,7 @@
   "close": {
    "over": 1.9523809523809523,
    "under": 1.8,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431671|pr|DraftKings|26.5": {
@@ -4166,7 +4166,7 @@
   "close": {
    "over": 1.9090909090909092,
    "under": 1.8,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431823|pts|DraftKings|6.5": {
@@ -4976,7 +4976,7 @@
   "close": {
    "over": 1.4444444444444444,
    "under": 2.625,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
   }
  },
  "4431671|pts|DraftKings|19.5": {
@@ -5006,7 +5006,757 @@
   "close": {
    "over": 1.8,
    "under": 1.9523809523809523,
-   "at": "2026-11-29T22:45:58.879Z"
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4684742|reb|DraftKings|7.5": {
+  "date": "2026-11-29",
+  "gameId": "401910055",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4684742",
+  "name": "Ausar Thompson",
+  "team": "DET",
+  "opp": "ORL",
+  "home": true,
+  "stat": "reb",
+  "line": 7.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5863927452559307,
+  "edge": 0.07168686290298953,
+  "ev": 0.055506941460675197,
+  "minutes": 30.63471330095544,
+  "projection": 8.693344914354089,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3136195|reb|DraftKings|12.5": {
+  "date": "2026-11-29",
+  "gameId": "401910056",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3136195",
+  "name": "Karl-Anthony Towns",
+  "team": "NYK",
+  "opp": "ATL",
+  "home": true,
+  "stat": "reb",
+  "line": 12.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 2,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6144614050455905,
+  "edge": 0.07787603919193198,
+  "ev": 0.06134242689692915,
+  "minutes": 33.23309470645197,
+  "projection": 14.300513650422884,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 2,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3147657|reb|DraftKings|3.5": {
+  "date": "2026-11-29",
+  "gameId": "401910056",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3147657",
+  "name": "Mikal Bridges",
+  "team": "NYK",
+  "opp": "ATL",
+  "home": true,
+  "stat": "reb",
+  "line": 3.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5778936379089936,
+  "edge": 0.07789363790899362,
+  "ev": 0.059471669499821744,
+  "minutes": 31.55824884712992,
+  "projection": 4.347104431465852,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3914044|reb|DraftKings|2.5": {
+  "date": "2026-11-29",
+  "gameId": "401910056",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3914044",
+  "name": "Landry Shamet",
+  "team": "NYK",
+  "opp": "ATL",
+  "home": true,
+  "stat": "reb",
+  "line": 2.5,
+  "book": "DraftKings",
+  "over": 2,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.602656034049666,
+  "edge": 0.06607066819600738,
+  "ev": 0.04095133154033209,
+  "minutes": 30.678790389026446,
+  "projection": 2.3896086754507184,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 2,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3914044|ra|DraftKings|4.5": {
+  "date": "2026-11-29",
+  "gameId": "401910056",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3914044",
+  "name": "Landry Shamet",
+  "team": "NYK",
+  "opp": "ATL",
+  "home": true,
+  "stat": "ra",
+  "line": 4.5,
+  "book": "DraftKings",
+  "over": 2.1,
+  "under": 1.6666666666666665,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.5003492272842149,
+  "edge": 0.057871351178020336,
+  "ev": 0.050733377296851456,
+  "minutes": 30.678790389026446,
+  "projection": 4.7516950725070295,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 2.1,
+   "under": 1.6666666666666665,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3934672|pts|DraftKings|25.5": {
+  "date": "2026-11-29",
+  "gameId": "401910056",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3934672",
+  "name": "Jalen Brunson",
+  "team": "NYK",
+  "opp": "ATL",
+  "home": true,
+  "stat": "pts",
+  "line": 25.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.5321509246636928,
+  "edge": 0.052455493191611635,
+  "ev": 0.03896132910530503,
+  "minutes": 35.853826923745515,
+  "projection": 26.870916484370994,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3064290|reb|DraftKings|4.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3064290",
+  "name": "Aaron Gordon",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "reb",
+  "line": 4.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5681229468383984,
+  "edge": 0.06812294683839837,
+  "ev": 0.0415587358703971,
+  "minutes": 28.864323988075167,
+  "projection": 5.081863634729484,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3112335|pra|DraftKings|44.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3112335",
+  "name": "Nikola Jokic",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "pra",
+  "line": 44.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5479516736059729,
+  "edge": 0.06265755595891409,
+  "ev": 0.04608955870231185,
+  "minutes": 37.08838595029203,
+  "projection": 44.361878325430645,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3138196|reb|DraftKings|3.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3138196",
+  "name": "Cameron Johnson",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "reb",
+  "line": 3.5,
+  "book": "DraftKings",
+  "over": 2.25,
+  "under": 1.5714285714285714,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.4745407178760432,
+  "edge": 0.06332576460501521,
+  "ev": 0.06771661522109718,
+  "minutes": 30.185621607148708,
+  "projection": 3.5965039487621833,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 2.25,
+   "under": 1.5714285714285714,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3138196|ra|DraftKings|5.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3138196",
+  "name": "Cameron Johnson",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "ra",
+  "line": 5.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5306335458192766,
+  "edge": 0.061221781113394325,
+  "ev": 0.03599882755192085,
+  "minutes": 30.185621607148708,
+  "projection": 6.043750533739778,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3936299|pa|DraftKings|28.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "3936299",
+  "name": "Jamal Murray",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "pa",
+  "line": 28.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9523809523809523,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.57302529491002,
+  "edge": 0.052720726382101124,
+  "ev": 0.03144553083803597,
+  "minutes": 37.02269009291373,
+  "projection": 31.08706579887356,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9523809523809523,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4431767|pts|DraftKings|12.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4431767",
+  "name": "Christian Braun",
+  "team": "DEN",
+  "opp": "TOR",
+  "home": false,
+  "stat": "pts",
+  "line": 12.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.527964600286528,
+  "edge": 0.04826916881444682,
+  "ev": 0.030788029130840444,
+  "minutes": 33.13818418793346,
+  "projection": 13.641669196058572,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4432241|ast|DraftKings|5.5": {
+  "date": "2026-11-29",
+  "gameId": "401910057",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4432241",
+  "name": "Jamal Shead",
+  "team": "TOR",
+  "opp": "DEN",
+  "home": true,
+  "stat": "ast",
+  "line": 5.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.529162644785705,
+  "edge": 0.0597508800798226,
+  "ev": 0.033127068391138215,
+  "minutes": 22.738531032638118,
+  "projection": 6.007075194778722,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4277813|ast|DraftKings|1.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4277813",
+  "name": "Herbert Jones",
+  "team": "NOP",
+  "opp": "POR",
+  "home": false,
+  "stat": "ast",
+  "line": 1.5,
+  "book": "DraftKings",
+  "over": 1.5333333333333332,
+  "under": 2.375,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6789495893009353,
+  "edge": 0.07127368311756643,
+  "ev": 0.041056036928100725,
+  "minutes": 28.577969123848966,
+  "projection": 2.5437173546956657,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.5333333333333332,
+   "under": 2.375,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4397136|reb|DraftKings|4.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4397136",
+  "name": "Saddiq Bey",
+  "team": "NOP",
+  "opp": "POR",
+  "home": false,
+  "stat": "reb",
+  "line": 4.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5564146758196852,
+  "edge": 0.07112055817262641,
+  "ev": 0.06224619929212627,
+  "minutes": 32.617574784132195,
+  "projection": 5.052208549700581,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4397688|pra|DraftKings|26.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4397688",
+  "name": "Trey Murphy III",
+  "team": "NOP",
+  "opp": "POR",
+  "home": false,
+  "stat": "pra",
+  "line": 26.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5434370544848711,
+  "edge": 0.0637416230127899,
+  "ev": 0.06099615399427216,
+  "minutes": 33.97212389779715,
+  "projection": 27.910311819557002,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4397688|ra|DraftKings|7.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "4397688",
+  "name": "Trey Murphy III",
+  "team": "NOP",
+  "opp": "POR",
+  "home": false,
+  "stat": "ra",
+  "line": 7.5,
+  "book": "DraftKings",
+  "over": 1.6666666666666665,
+  "under": 2.05,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6273539720815297,
+  "edge": 0.07578446535507222,
+  "ev": 0.045589953469216016,
+  "minutes": 33.97212389779715,
+  "projection": 8.656440128457499,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.6666666666666665,
+   "under": 2.05,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "5061589|pra|DraftKings|17.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "5061589",
+  "name": "Yves Missi",
+  "team": "NOP",
+  "opp": "POR",
+  "home": false,
+  "stat": "pra",
+  "line": 17.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6066923881551037,
+  "edge": 0.07610415286098604,
+  "ev": 0.04792321590427012,
+  "minutes": 23.741550160005406,
+  "projection": 16.108993906408198,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "5105565|pr|DraftKings|23.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "5105565",
+  "name": "Donovan Clingan",
+  "team": "POR",
+  "opp": "NOP",
+  "home": true,
+  "stat": "pr",
+  "line": 23.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5604447490914687,
+  "edge": 0.07515063144440992,
+  "ev": 0.06993997553825848,
+  "minutes": 29.704658568808554,
+  "projection": 25.930011046896766,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "5105565|pa|DraftKings|13.5": {
+  "date": "2026-11-29",
+  "gameId": "401910058",
+  "tipoff": "2026-11-29T23:00Z",
+  "playerId": "5105565",
+  "name": "Donovan Clingan",
+  "team": "POR",
+  "opp": "NOP",
+  "home": true,
+  "stat": "pa",
+  "line": 13.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5485472459922771,
+  "edge": 0.07913548128639475,
+  "ev": 0.07097319455635054,
+  "minutes": 29.704658568808554,
+  "projection": 15.164957189195851,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "3448|fg3m|DraftKings|1.5": {
+  "date": "2026-11-29",
+  "gameId": "401910059",
+  "tipoff": "2026-11-30T01:30Z",
+  "playerId": "3448",
+  "name": "Brook Lopez",
+  "team": "LAC",
+  "opp": "GSW",
+  "home": false,
+  "stat": "fg3m",
+  "line": 1.5,
+  "book": "DraftKings",
+  "over": 2.375,
+  "under": 1.5333333333333332,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.44344555876121694,
+  "edge": 0.051121464944585804,
+  "ev": 0.05318320205789018,
+  "minutes": 24.67897630456458,
+  "projection": 1.6181367362890222,
+  "recommended": false,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 2.375,
+   "under": 1.5333333333333332,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4396907|ast|DraftKings|6.5": {
+  "date": "2026-11-29",
+  "gameId": "401910059",
+  "tipoff": "2026-11-30T01:30Z",
+  "playerId": "4396907",
+  "name": "Darius Garland",
+  "team": "LAC",
+  "opp": "GSW",
+  "home": false,
+  "stat": "ast",
+  "line": 6.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5702213108313725,
+  "edge": 0.07022131083137251,
+  "ev": 0.045405736524183005,
+  "minutes": 32.391699161523285,
+  "projection": 6.175565689072845,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4709138|pa|DraftKings|20.5": {
+  "date": "2026-11-29",
+  "gameId": "401910059",
+  "tipoff": "2026-11-30T01:30Z",
+  "playerId": "4709138",
+  "name": "Brandin Podziemski",
+  "team": "GSW",
+  "opp": "LAC",
+  "home": true,
+  "stat": "pa",
+  "line": 20.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6024647897195067,
+  "edge": 0.07187655442538898,
+  "ev": 0.04062100042460243,
+  "minutes": 32.56366598609877,
+  "projection": 19.417700880929175,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4897262|pr|DraftKings|8.5": {
+  "date": "2026-11-29",
+  "gameId": "401910059",
+  "tipoff": "2026-11-30T01:30Z",
+  "playerId": "4897262",
+  "name": "Will Richard",
+  "team": "GSW",
+  "opp": "LAC",
+  "home": true,
+  "stat": "pr",
+  "line": 8.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5605919293614406,
+  "edge": 0.07529781171438188,
+  "ev": 0.07022095605365941,
+  "minutes": 20.69115071927774,
+  "projection": 8.57367210895028,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-11-29T23:15:57.183Z"
+  }
+ },
+ "4397002|pra|DraftKings|30.5": {
+  "date": "2026-11-29",
+  "gameId": "401910060",
+  "tipoff": "2026-11-30T02:00Z",
+  "playerId": "4397002",
+  "name": "Ayo Dosunmu",
+  "team": "MIN",
+  "opp": "SAC",
+  "home": false,
+  "stat": "pra",
+  "line": 30.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.8,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5904894718165764,
+  "edge": 0.07018490328865756,
+  "ev": 0.06288104926983756,
+  "minutes": 33.22347889755481,
+  "projection": 28.83979572809627,
+  "recommended": true,
+  "firstSeen": "2026-11-29T23:15:57.183Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.8,
+   "at": "2026-11-29T23:15:57.183Z"
   }
  }
 }
