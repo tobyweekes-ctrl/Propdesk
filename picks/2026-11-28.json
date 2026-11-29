@@ -4048,5 +4048,35 @@
    "under": 2.05,
    "at": "2026-11-29T01:44:31.149Z"
   }
+ },
+ "4432639|ast|DraftKings|1.5": {
+  "date": "2026-11-28",
+  "gameId": "401910050",
+  "tipoff": "2026-11-29T01:30Z",
+  "playerId": "4432639",
+  "name": "Jabari Smith Jr.",
+  "team": "HOU",
+  "opp": "PHI",
+  "home": true,
+  "stat": "ast",
+  "line": 1.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5674664556068365,
+  "edge": 0.0674664556068365,
+  "ev": 0.04035516861253369,
+  "minutes": 32.24736283524822,
+  "projection": 1.9358346916121,
+  "recommended": true,
+  "firstSeen": "2026-11-29T02:14:31.768Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-11-29T02:14:31.768Z"
+  }
  }
 }
