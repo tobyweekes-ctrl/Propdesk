@@ -26,7 +26,7 @@
   "close": {
    "over": 1.9523809523809523,
    "under": 1.8,
-   "at": "2026-12-04T10:48:27.959Z"
+   "at": "2026-12-04T11:07:56.325Z"
   }
  },
  "1966|pr|DraftKings|26.5": {
@@ -54,9 +54,9 @@
   "recommended": true,
   "firstSeen": "2026-12-04T10:48:27.959Z",
   "close": {
-   "over": 1.8333333333333335,
-   "under": 1.8333333333333335,
-   "at": "2026-12-04T10:48:27.959Z"
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-12-04T11:07:56.325Z"
   }
  },
  "4431678|pts|DraftKings|25.5": {
@@ -116,7 +116,7 @@
   "close": {
    "over": 1.9523809523809523,
    "under": 1.8,
-   "at": "2026-12-04T10:48:27.959Z"
+   "at": "2026-12-04T11:07:56.325Z"
   }
  },
  "5149077|pa|DraftKings|11.5": {
@@ -176,7 +176,187 @@
   "close": {
    "over": 1.9090909090909092,
    "under": 1.8,
-   "at": "2026-12-04T10:48:27.959Z"
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "4431678|pts|DraftKings|24.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "4431678",
+  "name": "Tyrese Maxey",
+  "team": "PHI",
+  "opp": "ATL",
+  "home": false,
+  "stat": "pts",
+  "line": 24.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.532089828954865,
+  "edge": 0.052394397482783794,
+  "ev": 0.03884204700711735,
+  "minutes": 34.526760294834226,
+  "projection": 24.145239486905336,
+  "recommended": false,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9523809523809523,
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "4431678|pa|DraftKings|30.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "4431678",
+  "name": "Tyrese Maxey",
+  "team": "PHI",
+  "opp": "ATL",
+  "home": false,
+  "stat": "pa",
+  "line": 30.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5414961258305179,
+  "edge": 0.07208436112463551,
+  "ev": 0.05720672185958253,
+  "minutes": 34.526760294834226,
+  "projection": 29.821309923781502,
+  "recommended": true,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "4431680|ra|DraftKings|11.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "4431680",
+  "name": "Onyeka Okongwu",
+  "team": "ATL",
+  "opp": "PHI",
+  "home": true,
+  "stat": "ra",
+  "line": 11.5,
+  "book": "DraftKings",
+  "over": 2,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6051577628537878,
+  "edge": 0.06857239700012918,
+  "ev": 0.04527249947472428,
+  "minutes": 31.652686994553715,
+  "projection": 10.836746031217935,
+  "recommended": true,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 2,
+   "under": 1.7272727272727273,
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "5149077|pra|DraftKings|15.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "5149077",
+  "name": "Kingston Flemings",
+  "team": "ATL",
+  "opp": "PHI",
+  "home": true,
+  "stat": "pra",
+  "line": 15.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5846205967058191,
+  "edge": 0.069914714352878,
+  "ev": 0.05231707407047442,
+  "minutes": 23.607433616236506,
+  "projection": 14.807343716472811,
+  "recommended": true,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "5149077|pr|DraftKings|10.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "5149077",
+  "name": "Kingston Flemings",
+  "team": "ATL",
+  "opp": "PHI",
+  "home": true,
+  "stat": "pr",
+  "line": 10.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 2,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.5193190707049993,
+  "edge": 0.055904436558657844,
+  "ev": 0.03863814140999855,
+  "minutes": 23.607433616236506,
+  "projection": 10.79072755060023,
+  "recommended": false,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 2,
+   "at": "2026-12-04T11:07:56.325Z"
+  }
+ },
+ "5149077|pa|DraftKings|12.5": {
+  "date": "2026-12-04",
+  "gameId": "401909450",
+  "tipoff": "2026-12-05T00:00Z",
+  "playerId": "5149077",
+  "name": "Kingston Flemings",
+  "team": "ATL",
+  "opp": "PHI",
+  "home": true,
+  "stat": "pa",
+  "line": 12.5,
+  "book": "DraftKings",
+  "over": 2,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.60410846045046,
+  "edge": 0.06752309459680139,
+  "ev": 0.0434600680507945,
+  "minutes": 23.607433616236506,
+  "projection": 11.674086673638822,
+  "recommended": true,
+  "firstSeen": "2026-12-04T11:07:56.325Z",
+  "close": {
+   "over": 2,
+   "under": 1.7272727272727273,
+   "at": "2026-12-04T11:07:56.325Z"
   }
  }
 }
