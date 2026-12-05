@@ -1408,5 +1408,35 @@
    "under": 2,
    "at": "2026-12-05T02:13:02.350Z"
   }
+ },
+ "4278078|pr|DraftKings|19.5": {
+  "date": "2026-12-04",
+  "gameId": "401909451",
+  "tipoff": "2026-12-05T02:30Z",
+  "playerId": "4278078",
+  "name": "P.J. Washington",
+  "team": "DAL",
+  "opp": "SAS",
+  "home": true,
+  "stat": "pr",
+  "line": 19.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.5277534200819279,
+  "edge": 0.058341655376045576,
+  "ev": 0.03037572492185925,
+  "minutes": 30.37210733089514,
+  "projection": 19.84214390728801,
+  "recommended": false,
+  "firstSeen": "2026-12-05T02:43:03.566Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-05T02:43:03.566Z"
+  }
  }
 }
