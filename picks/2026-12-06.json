@@ -3358,5 +3358,65 @@
    "under": 2.1,
    "at": "2026-12-07T01:58:24.382Z"
   }
+ },
+ "3155942|pts|DraftKings|13.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "3155942",
+  "name": "Domantas Sabonis",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "pts",
+  "line": 13.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9523809523809523,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5866154954345111,
+  "edge": 0.06631092690659224,
+  "ev": 0.05590789178211997,
+  "minutes": 30.53851267277197,
+  "projection": 15.462053172658967,
+  "recommended": true,
+  "firstSeen": "2026-12-07T02:28:26.478Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9523809523809523,
+   "at": "2026-12-07T02:28:26.478Z"
+  }
+ },
+ "3936299|ra|DraftKings|9.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "3936299",
+  "name": "Jamal Murray",
+  "team": "DEN",
+  "opp": "SAC",
+  "home": true,
+  "stat": "ra",
+  "line": 9.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 2,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.5167012684590352,
+  "edge": 0.05328663431269376,
+  "ev": 0.03340253691807038,
+  "minutes": 35.85717145832735,
+  "projection": 9.710192222858181,
+  "recommended": false,
+  "firstSeen": "2026-12-07T02:28:26.478Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 2,
+   "at": "2026-12-07T02:28:26.478Z"
+  }
  }
 }
