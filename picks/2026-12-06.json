@@ -1136,7 +1136,7 @@
   "close": {
    "over": 1.7272727272727273,
    "under": 2,
-   "at": "2026-12-06T23:58:17.308Z"
+   "at": "2026-12-07T00:28:18.061Z"
   }
  },
  "3138196|fg3m|DraftKings|2.5": {
@@ -3027,6 +3027,96 @@
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
    "at": "2026-12-06T23:58:17.308Z"
+  }
+ },
+ "4396907|pr|DraftKings|20.5": {
+  "date": "2026-12-06",
+  "gameId": "401937100",
+  "tipoff": "2026-12-07T00:00Z",
+  "playerId": "4396907",
+  "name": "Darius Garland",
+  "team": "LAC",
+  "opp": "MIN",
+  "home": false,
+  "stat": "pr",
+  "line": 20.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5329479571286025,
+  "edge": 0.06353619242272018,
+  "ev": 0.040517440108224,
+  "minutes": 30.987649945309347,
+  "projection": 20.48015427995,
+  "recommended": true,
+  "firstSeen": "2026-12-07T00:28:18.061Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-07T00:28:18.061Z"
+  }
+ },
+ "4066457|pr|DraftKings|24.5": {
+  "date": "2026-12-06",
+  "gameId": "401937101",
+  "tipoff": "2026-12-07T00:00Z",
+  "playerId": "4066457",
+  "name": "Austin Reaves",
+  "team": "LAL",
+  "opp": "OKC",
+  "home": false,
+  "stat": "pr",
+  "line": 24.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5459080863694196,
+  "edge": 0.0764963216635372,
+  "ev": 0.06582054957839056,
+  "minutes": 34.51370898476266,
+  "projection": 24.313961460446727,
+  "recommended": true,
+  "firstSeen": "2026-12-07T00:28:18.061Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-07T00:28:18.061Z"
+  }
+ },
+ "3155942|ast|DraftKings|5.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "3155942",
+  "name": "Domantas Sabonis",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "ast",
+  "line": 5.5,
+  "book": "DraftKings",
+  "over": 2.1,
+  "under": 1.6153846153846154,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6400365487039817,
+  "edge": 0.07481915739963396,
+  "ev": 0.0339051940602782,
+  "minutes": 30.53851267277197,
+  "projection": 4.819737402242389,
+  "recommended": true,
+  "firstSeen": "2026-12-07T00:28:18.061Z",
+  "close": {
+   "over": 2.1,
+   "under": 1.6153846153846154,
+   "at": "2026-12-07T00:28:18.061Z"
   }
  }
 }
