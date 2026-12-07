@@ -1135,8 +1135,8 @@
   "firstSeen": "2026-12-06T21:17:34.571Z",
   "close": {
    "over": 1.7272727272727273,
-   "under": 2,
-   "at": "2026-12-07T00:28:18.061Z"
+   "under": 1.9523809523809523,
+   "at": "2026-12-07T01:58:24.382Z"
   }
  },
  "3138196|fg3m|DraftKings|2.5": {
@@ -1196,7 +1196,7 @@
   "close": {
    "over": 1.6153846153846154,
    "under": 2.1,
-   "at": "2026-12-06T23:58:17.308Z"
+   "at": "2026-12-07T01:58:24.382Z"
   }
  },
  "3102530|reb|DraftKings|8.5": {
@@ -3146,7 +3146,7 @@
   "close": {
    "over": 1.4444444444444444,
    "under": 2.625,
-   "at": "2026-12-07T01:29:59.026Z"
+   "at": "2026-12-07T01:58:24.382Z"
   }
  },
  "3138196|pr|DraftKings|17.5": {
@@ -3176,7 +3176,187 @@
   "close": {
    "over": 1.9090909090909092,
    "under": 1.8,
-   "at": "2026-12-07T01:29:59.026Z"
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "3112335|pr|DraftKings|35.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "3112335",
+  "name": "Nikola Jokic",
+  "team": "DEN",
+  "opp": "SAC",
+  "home": true,
+  "stat": "pr",
+  "line": 35.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5824064977424764,
+  "edge": 0.06770061538953531,
+  "ev": 0.048331695936457586,
+  "minutes": 36.76170531978353,
+  "projection": 38.64280793696292,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "3155942|pr|DraftKings|25.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "3155942",
+  "name": "Domantas Sabonis",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "pr",
+  "line": 25.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5473646225586493,
+  "edge": 0.062070504911590496,
+  "ev": 0.044968824884694114,
+  "minutes": 30.53851267277197,
+  "projection": 27.113821662302517,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "4065732|fg3m|DraftKings|1.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "4065732",
+  "name": "De'Andre Hunter",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "fg3m",
+  "line": 1.5,
+  "book": "DraftKings",
+  "over": 1.5333333333333332,
+  "under": 2.375,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.45491354801183,
+  "edge": 0.06258945419519885,
+  "ev": 0.08041967652809623,
+  "minutes": 34.186333633854375,
+  "projection": 1.9006198423766796,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.5333333333333332,
+   "under": 2.375,
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "4065732|pra|DraftKings|21.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "4065732",
+  "name": "De'Andre Hunter",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "pra",
+  "line": 21.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5766447764502174,
+  "edge": 0.07664477645021739,
+  "ev": 0.05718209015873199,
+  "minutes": 34.186333633854375,
+  "projection": 20.77157662930529,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "4065732|pr|DraftKings|19.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "4065732",
+  "name": "De'Andre Hunter",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "pr",
+  "line": 19.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6072975790428727,
+  "edge": 0.07670934374875504,
+  "ev": 0.048968545619507475,
+  "minutes": 34.186333633854375,
+  "projection": 18.241080768187384,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-12-07T01:58:24.382Z"
+  }
+ },
+ "5142620|fg3m|DraftKings|2.5": {
+  "date": "2026-12-06",
+  "gameId": "401937102",
+  "tipoff": "2026-12-07T02:00Z",
+  "playerId": "5142620",
+  "name": "Darius Acuff Jr.",
+  "team": "SAC",
+  "opp": "DEN",
+  "home": false,
+  "stat": "fg3m",
+  "line": 2.5,
+  "book": "DraftKings",
+  "over": 1.6153846153846154,
+  "under": 2.1,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5042807889513299,
+  "edge": 0.06949818025567778,
+  "ev": 0.05898965679779278,
+  "minutes": 36.40353641647168,
+  "projection": 2.733848634892303,
+  "recommended": true,
+  "firstSeen": "2026-12-07T01:58:24.382Z",
+  "close": {
+   "over": 1.6153846153846154,
+   "under": 2.1,
+   "at": "2026-12-07T01:58:24.382Z"
   }
  }
 }
