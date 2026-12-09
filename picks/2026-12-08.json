@@ -2308,5 +2308,35 @@
    "under": 1.8,
    "at": "2026-12-09T02:27:03.006Z"
   }
+ },
+ "4845367|pr|DraftKings|21.5": {
+  "date": "2026-12-08",
+  "gameId": "401937080",
+  "tipoff": "2026-12-09T02:30Z",
+  "playerId": "4845367",
+  "name": "Stephon Castle",
+  "team": "SAS",
+  "opp": "MEM",
+  "home": false,
+  "stat": "pr",
+  "line": 21.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5574575011184082,
+  "edge": 0.07216338347134943,
+  "ev": 0.0642370475896884,
+  "minutes": 32.21282861530763,
+  "projection": 23.575509100837344,
+  "recommended": true,
+  "firstSeen": "2026-12-09T02:57:03.604Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-12-09T02:57:03.604Z"
+  }
  }
 }
