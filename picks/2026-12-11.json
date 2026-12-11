@@ -1,0 +1,32 @@
+{
+ "4065648|pr|DraftKings|33.5": {
+  "date": "2026-12-11",
+  "gameId": "401909456",
+  "tipoff": "2026-12-12T01:00Z",
+  "playerId": "4065648",
+  "name": "Jayson Tatum",
+  "team": "BOS",
+  "opp": "SAS",
+  "home": true,
+  "stat": "pr",
+  "line": 33.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5852005118671334,
+  "edge": 0.07049462951419228,
+  "ev": 0.05336092136084014,
+  "minutes": 35.36112546685611,
+  "projection": 32.54621548757133,
+  "recommended": true,
+  "firstSeen": "2026-12-11T06:36:33.059Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-12-11T06:36:33.059Z"
+  }
+ }
+}
