@@ -26,7 +26,37 @@
   "close": {
    "over": 1.9090909090909092,
    "under": 1.8,
-   "at": "2026-12-11T06:36:33.059Z"
+   "at": "2026-12-11T07:47:28.337Z"
+  }
+ },
+ "4251|pr|DraftKings|21.5": {
+  "date": "2026-12-11",
+  "gameId": "401909456",
+  "tipoff": "2026-12-12T01:00Z",
+  "playerId": "4251",
+  "name": "Paul George",
+  "team": "BOS",
+  "opp": "SAS",
+  "home": true,
+  "stat": "pr",
+  "line": 21.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5402910130274113,
+  "edge": 0.07087924832152898,
+  "ev": 0.05485388257732682,
+  "minutes": 31.369090437295636,
+  "projection": 21.34199554339734,
+  "recommended": true,
+  "firstSeen": "2026-12-11T07:47:28.337Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-11T07:47:28.337Z"
   }
  }
 }
