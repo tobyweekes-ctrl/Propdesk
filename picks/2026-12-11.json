@@ -24,9 +24,9 @@
   "recommended": true,
   "firstSeen": "2026-12-11T06:36:33.059Z",
   "close": {
-   "over": 1.9090909090909092,
-   "under": 1.8,
-   "at": "2026-12-11T09:10:51.669Z"
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-11T09:52:52.342Z"
   }
  },
  "4251|pr|DraftKings|21.5": {
@@ -57,6 +57,36 @@
    "over": 1.7272727272727273,
    "under": 1.9523809523809523,
    "at": "2026-12-11T09:10:51.669Z"
+  }
+ },
+ "4845367|pts|DraftKings|17.5": {
+  "date": "2026-12-11",
+  "gameId": "401909456",
+  "tipoff": "2026-12-12T01:00Z",
+  "playerId": "4845367",
+  "name": "Stephon Castle",
+  "team": "SAS",
+  "opp": "BOS",
+  "home": false,
+  "stat": "pts",
+  "line": 17.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.559048512706384,
+  "edge": 0.07375439505932524,
+  "ev": 0.06727443334855132,
+  "minutes": 33.56241185034706,
+  "projection": 17.22532580966672,
+  "recommended": true,
+  "firstSeen": "2026-12-11T09:52:52.342Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-12-11T09:52:52.342Z"
   }
  }
 }
