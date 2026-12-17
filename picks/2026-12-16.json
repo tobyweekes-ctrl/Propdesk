@@ -15148,5 +15148,65 @@
    "under": 1.9090909090909092,
    "at": "2026-12-17T02:15:56.411Z"
   }
+ },
+ "4066457|reb|DraftKings|3.5": {
+  "date": "2026-12-16",
+  "gameId": "401910129",
+  "tipoff": "2026-12-17T02:30Z",
+  "playerId": "4066457",
+  "name": "Austin Reaves",
+  "team": "LAL",
+  "opp": "MIN",
+  "home": false,
+  "stat": "reb",
+  "line": 3.5,
+  "book": "DraftKings",
+  "over": 1.5714285714285714,
+  "under": 2.25,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "LOW",
+  "pWin": 0.4602365514262018,
+  "edge": 0.04902159815517382,
+  "ev": 0.035532240708954,
+  "minutes": 36.15361730753561,
+  "projection": 3.937616625104854,
+  "recommended": false,
+  "firstSeen": "2026-12-17T03:15:57.072Z",
+  "close": {
+   "over": 1.5714285714285714,
+   "under": 2.25,
+   "at": "2026-12-17T03:15:57.072Z"
+  }
+ },
+ "4432816|pr|DraftKings|23.5": {
+  "date": "2026-12-16",
+  "gameId": "401910129",
+  "tipoff": "2026-12-17T02:30Z",
+  "playerId": "4432816",
+  "name": "LaMelo Ball",
+  "team": "MIN",
+  "opp": "LAL",
+  "home": true,
+  "stat": "pr",
+  "line": 23.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9523809523809523,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5826781689923013,
+  "edge": 0.06237360046438245,
+  "ev": 0.04882070418614237,
+  "minutes": 32.36393510928158,
+  "projection": 26.488612692995982,
+  "recommended": true,
+  "firstSeen": "2026-12-17T03:15:57.072Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9523809523809523,
+   "at": "2026-12-17T03:15:57.072Z"
+  }
  }
 }
