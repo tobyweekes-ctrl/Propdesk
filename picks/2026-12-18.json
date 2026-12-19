@@ -12148,5 +12148,35 @@
    "under": 1.7272727272727273,
    "at": "2026-12-19T02:31:01.741Z"
   }
+ },
+ "3448|reb|DraftKings|4.5": {
+  "date": "2026-12-18",
+  "gameId": "401910134",
+  "tipoff": "2026-12-19T01:00Z",
+  "playerId": "3448",
+  "name": "Brook Lopez",
+  "team": "LAC",
+  "opp": "MIA",
+  "home": false,
+  "stat": "reb",
+  "line": 4.5,
+  "book": "DraftKings",
+  "over": 2.05,
+  "under": 1.6666666666666665,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.5073540155842189,
+  "edge": 0.05892352231067627,
+  "ev": 0.040075731947648574,
+  "minutes": 24.88003960272523,
+  "projection": 4.8598656706667045,
+  "recommended": false,
+  "firstSeen": "2026-12-19T03:01:09.742Z",
+  "close": {
+   "over": 2.05,
+   "under": 1.6666666666666665,
+   "at": "2026-12-19T03:01:09.742Z"
+  }
  }
 }
