@@ -3928,5 +3928,65 @@
    "under": 1.6153846153846154,
    "at": "2026-12-20T01:47:16.380Z"
   }
+ },
+ "4277811|ra|DraftKings|5.5": {
+  "date": "2026-12-19",
+  "gameId": "401910148",
+  "tipoff": "2026-12-20T02:00Z",
+  "playerId": "4277811",
+  "name": "Collin Sexton",
+  "team": "LAL",
+  "opp": "DEN",
+  "home": false,
+  "stat": "ra",
+  "line": 5.5,
+  "book": "DraftKings",
+  "over": 2.05,
+  "under": 1.6666666666666665,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.6208432987248551,
+  "edge": 0.06927379199839767,
+  "ev": 0.034738831208091736,
+  "minutes": 20.23053366253396,
+  "projection": 4.9930555556144425,
+  "recommended": true,
+  "firstSeen": "2026-12-20T02:17:16.776Z",
+  "close": {
+   "over": 2.05,
+   "under": 1.6666666666666665,
+   "at": "2026-12-20T02:17:16.776Z"
+  }
+ },
+ "4278580|reb|DraftKings|3.5": {
+  "date": "2026-12-19",
+  "gameId": "401910148",
+  "tipoff": "2026-12-20T02:00Z",
+  "playerId": "4278580",
+  "name": "Sandro Mamukelashvili",
+  "team": "LAL",
+  "opp": "DEN",
+  "home": false,
+  "stat": "reb",
+  "line": 3.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5655166779209625,
+  "edge": 0.0655166779209625,
+  "ev": 0.036780576188431335,
+  "minutes": 19.99159850114924,
+  "projection": 3.5320436178861105,
+  "recommended": true,
+  "firstSeen": "2026-12-20T02:17:16.776Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-20T02:17:16.776Z"
+  }
  }
 }
