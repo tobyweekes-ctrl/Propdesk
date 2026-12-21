@@ -8578,5 +8578,65 @@
    "under": 1.7272727272727273,
    "at": "2026-12-21T02:34:17.669Z"
   }
+ },
+ "4017837|reb|DraftKings|11.5": {
+  "date": "2026-12-20",
+  "gameId": "401910158",
+  "tipoff": "2026-12-21T03:00Z",
+  "playerId": "4017837",
+  "name": "Ivica Zubac",
+  "team": "IND",
+  "opp": "LAC",
+  "home": false,
+  "stat": "reb",
+  "line": 11.5,
+  "book": "DraftKings",
+  "over": 1.9090909090909092,
+  "under": 1.8,
+  "side": "under",
+  "verdict": "UNDER",
+  "confidence": "MEDIUM",
+  "pWin": 0.5927035524814503,
+  "edge": 0.07799767012850922,
+  "ev": 0.06686639446661063,
+  "minutes": 27.59730545358194,
+  "projection": 10.538456268876287,
+  "recommended": true,
+  "firstSeen": "2026-12-21T03:04:15.585Z",
+  "close": {
+   "over": 1.9090909090909092,
+   "under": 1.8,
+   "at": "2026-12-21T03:04:15.585Z"
+  }
+ },
+ "4396909|ast|DraftKings|2.5": {
+  "date": "2026-12-20",
+  "gameId": "401910158",
+  "tipoff": "2026-12-21T03:00Z",
+  "playerId": "4396909",
+  "name": "Aaron Nesmith",
+  "team": "IND",
+  "opp": "LAC",
+  "home": false,
+  "stat": "ast",
+  "line": 2.5,
+  "book": "DraftKings",
+  "over": 2.25,
+  "under": 1.5333333333333332,
+  "side": "over",
+  "verdict": "OVER",
+  "confidence": "LOW",
+  "pWin": 0.4615856759236716,
+  "edge": 0.056299332311336825,
+  "ev": 0.03856777082826113,
+  "minutes": 30.953085955542036,
+  "projection": 2.6047936158751606,
+  "recommended": false,
+  "firstSeen": "2026-12-21T03:04:15.585Z",
+  "close": {
+   "over": 2.25,
+   "under": 1.5333333333333332,
+   "at": "2026-12-21T03:04:15.585Z"
+  }
  }
 }
