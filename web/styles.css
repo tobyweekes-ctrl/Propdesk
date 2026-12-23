@@ -280,6 +280,9 @@ svg .hit { fill: transparent; cursor: crosshair; }
 .linectl .lval { font: 700 14px var(--mono); white-space: nowrap; }
 .linectl .linfo { flex: 1 1 100%; font: 12px var(--mono); color: var(--dim); }
 .sim-sum { margin: 0 0 8px; font: 13px var(--sans); }
+.consensus { margin-top: 10px; padding: 9px 11px; background: var(--panel-2); border-left: 3px solid var(--pos); border-radius: 4px; font: 13px var(--sans); }
+.consensus.thin { border-left-color: var(--line-strong); }
+.lmarket { grid-column: 1 / -1; font: 11.5px var(--mono); color: var(--text); margin-top: 2px; }
 .lk { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .lk:first-of-type { padding-top: 2px; }
 .lk-head a { text-decoration: none; }

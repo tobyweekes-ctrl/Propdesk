@@ -2,6 +2,7 @@
 import { lineProbs } from './distributions.mjs';
 import { noVig, expectedValue, parsePrice } from './odds.mjs';
 import { statValue } from '../stats.mjs';
+import { marketConsensus } from './consensus.mjs';
 
 /**
  * Data-quality score in [0, 1] with plain-English notes. Lowers confidence, never flips a side.
@@ -74,14 +75,8 @@ export function evaluateMarket(sp, lines, q, cfg) {
   const headline = recs.sort((a, b) => b.ev[b.side] - a.ev[a.side])[0]
     || real.filter((e) => !e.stale).sort((a, b) => (b.leanEdge ?? -1) - (a.leanEdge ?? -1))[0]
     || real[0] || null;
-  // market consensus at the most common line
-  const counts = new Map();
-  for (const e of real) counts.set(e.line, (counts.get(e.line) || 0) + 1);
-  const modal = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const atModal = real.filter((e) => e.line === modal && e.fair?.over != null);
-  const consensus = atModal.length
-    ? { line: modal, over: atModal.reduce((a, e) => a + e.fair.over, 0) / atModal.length, books: atModal.length }
-    : null;
+  // market consensus: the median no-vig chance across books on the most-priced line (server/model/consensus.mjs)
+  const consensus = marketConsensus(lines, { minBooks: cfg.consensusMinBooks });
   return { evals, headline, consensus };
 }
 

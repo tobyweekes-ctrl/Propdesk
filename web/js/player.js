@@ -246,6 +246,16 @@ function outCard(inj) {
     <p class="v-notes">${esc(inj.status)} on the injury report${inj.note ? `: ${esc(inj.note)}` : ''}. His history is below; teammates' pages account for his absence.</p></div>`;
 }
 
+// value of a price against the market consensus: other books only for a book in it, all of them for your own line
+function vsMarket(e) {
+  const c = S.res.analysis?.consensus;
+  if (!c || c.line !== e.line) return null;
+  const mine = c.byBook.find((b) => b.book === e.bookTitle && e.source !== 'manual' && e.source !== 'preview');
+  const pOver = mine ? mine.othersOver : c.over, books = mine ? mine.others : c.n;
+  if (pOver == null || !books) return null;
+  return { books, reliable: books >= (S.res.analysis.config.consensusMinBooks ?? 3), over: e.over ? pOver * e.over - 1 : null, under: e.under ? (1 - pOver) * e.under - 1 : null };
+}
+
 function lineRow(e) {
   const tag = e.source === 'manual' ? '<span class="tag">yours</span>' : '';
   const s = e.leanSide;
@@ -261,6 +271,7 @@ function lineRow(e) {
     <div class="ln">${fmt(e.line)}</div>
     <div class="side-btns">${btn('over')}${btn('under')}</div>
     <div class="lmeta"><span>Pick <b class="${e.side ? 'pos' : e.verdict === 'CHECK' ? 'warn' : 'dim'}">${e.side ? (e.model[e.side] < 0.5 ? `value ${e.side}` : e.verdict) : e.verdict === 'CHECK' ? 'CHECK NEWS' : s && (e.edge[s] ?? 0) >= 0.01 ? (e.model[s] < 0.5 ? 'no bet' : `lean ${s}`) : 'fair'}</b></span><span>Edge ${s ? `${s} ${edge(e.edge[s])}` : '–'}</span><span>EV ${edge(s ? e.ev[s] : null)}</span>${e.source === 'manual' ? `<button class="mini ghost" data-del="${esc(e.id)}">remove</button>` : ''}</div>
+    ${(() => { const v = vsMarket(e); return v ? `<div class="lmarket ${v.reliable ? '' : 'dim'}">Vs ${v.books} other book${v.books === 1 ? '' : 's'}: over ${edge(v.over)} · under ${edge(v.under)}${v.reliable ? '' : ' <span class="dim">(too few books to trust)</span>'}</div>` : ''; })()}
   </div>`;
 }
 
@@ -268,9 +279,18 @@ function linesCard(a) {
   const res = S.res;
   const evals = a.evals.filter((e) => e.source !== 'preview');
   return `<div class="card-head"><h3>Lines · ${esc(state.stats[S.stat].label)}</h3><span class="hint" style="margin:0">${res.linesSource ? esc(res.linesSource) : 'no feed'}${res.oddsAgeSec != null ? ` · ${Math.round(res.oddsAgeSec / 60)}m ago` : ''}</span></div>
-    ${evals.length ? `<div class="lines-list">${evals.map(lineRow).join('')}</div>
+    ${evals.length ? `<div class="lines-list">${evals.map(lineRow).join('')}</div>${consensusNote(a)}
     <p class="hint">Tap Over or Under to add it to your slip. % = model chance. ★ best price. Tap a line to chart it.</p>`
     : '<p class="empty">No bookmaker lines for this market yet. Use the price checker, or add your bookie\'s line under Model details.</p>'}`;
+}
+
+// the market's own view: median no-vig chance across books on one line
+function consensusNote(a) {
+  const c = a.consensus;
+  if (!c) return '';
+  const need = a.config.consensusMinBooks ?? 3;
+  return `<div class="consensus ${c.reliable ? '' : 'thin'}"><b>Market consensus</b> · ${c.n} book${c.n === 1 ? '' : 's'} at ${fmt(c.line)}: over ${pct(c.over, 0)} (fair ${odds(1 / c.over, 'up')}) · under ${pct(c.under, 0)} (fair ${odds(1 / c.under, 'up')})
+    <p class="hint" style="margin:4px 0 0">${c.reliable ? `The median of ${esc(c.books.join(', '))} with their margins removed. A price above the fair one is value if the books are right; our record says they have been a better guide than the model.` : `Needs ${need} books pricing both sides of the same line to count; ${c.n === 1 ? `only ${esc(c.books[0])} has` : `only ${c.n} have`} it. Add your bookie's line under Model details to compare.`}</p></div>`;
 }
 
 // ---------- price checker ----------

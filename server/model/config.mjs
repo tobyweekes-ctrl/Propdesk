@@ -12,6 +12,9 @@ export const DEFAULTS = {
   // injury, minutes) rather than the bookmaker being wrong. Above it the line is flagged and never
   // presented as the pick.
   marketDisagreement: 0.08,
+  // Books needed on the same line, both sides priced, before the market consensus counts as reliable (the
+  // DCRACKS guide's rule: one or two prices are too easily one book's mistake or a stale line).
+  consensusMinBooks: 3,
 
   // Last season vs this season: weight on this season = n / (n + k), n = games this season
   blend: {
