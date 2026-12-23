@@ -142,7 +142,8 @@ td.why { text-align: left; white-space: normal; color: var(--dim); font: 12px va
 .proj-note { margin: 0; padding: 8px 14px 10px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--faint); }
 .best-rec { margin: 0; text-decoration: none; }
 .fair-lead { margin: 0 0 8px; font: 13px var(--sans); }
-table.fairp a { text-decoration: none; }
+table.fairp a, table.moves a { text-decoration: none; }
+table.moves td { font: 13px var(--sans); }
 .best-rec:hover { text-decoration: underline; }
 .gen-all { margin-top: 18px; }
 .gen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
@@ -414,6 +415,8 @@ svg .season-label.strong { fill: var(--dim); font-weight: 600; }
   table.best .c-price { grid-area: price; } table.best .c-model { grid-area: model; } table.best .c-ev { grid-area: ev; }
   table.best .c-model::after { content: ' model'; color: var(--faint); } table.best .c-ev::after { content: ' EV'; color: var(--faint); }
   table.best .c-min { display: none; }
+  table.moves tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.moves td { border: 0; padding: 0; white-space: normal; }
   table.fairp tr:first-child { display: none; }
   table.fairp tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who who' 'pick bet' 'ch dk'; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
   table.fairp td { border: 0; padding: 0; text-align: left; white-space: normal; }

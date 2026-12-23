@@ -13,6 +13,18 @@ export async function renderLanding(view) {
   try { games = await api('/api/slate/players'); } catch (e) { view.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   const best = games.best || [];
   const fair = games.fair || [];
+  const moves = games.moves || [];
+  const hm = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  // one row per player (one piece of news moves several of his markets): the biggest move, the rest listed
+  const moveGroups = [...moves.reduce((g, m) => g.set(m.playerId, [...(g.get(m.playerId) || []), m]), new Map()).values()];
+  const moveRow = ([m, ...rest]) => {
+    const st = state.stats[m.stat]?.short || m.stat;
+    const lineTxt = m.from.line === m.to.line ? `${fmt(m.from.line)}: over ${pct(m.from.pOver, 0)} → ${pct(m.to.pOver, 0)}` : `${fmt(m.from.line)} → ${fmt(m.to.line)}`;
+    // still on the old number: the side the market moved toward is the one to look at
+    const look = m.dir === 'up' ? `over ${fmt(m.from.line)} (${Math.floor(m.from.line) + 1}+)` : `under ${fmt(m.from.line)}`;
+    return `<tr><td class="l f-who"><a href="#/p/${esc(m.playerId)}/${esc(m.stat)}"><b>${esc(m.name)}</b></a> <span class="dim">${m.team} ${m.home ? 'v' : '@'} ${m.opp}</span></td>
+      <td class="l f-pick"><span class="${m.dir === 'up' ? 'pos' : 'neg'}">${m.dir === 'up' ? '▲' : '▼'}</span> ${esc(st)} ${lineTxt}</td><td class="l f-look">If your bookie is still on ${fmt(m.from.line)}: <b>${look}</b>${rest.length ? `<br><span class="dim">Also moved: ${rest.map((x) => `${esc(state.stats[x.stat]?.short || x.stat)} ${x.from.line === x.to.line ? `${fmt(x.from.line)} (${x.dir === 'up' ? 'over' : 'under'} shortened)` : `${fmt(x.from.line)} → ${fmt(x.to.line)}`}`).join(', ')}</span>` : ''}</td></tr>`;
+  };
   const benefits = games.benefits || [];
   const gain = (v, label) => (v >= 0.5 ? `<span class="pos">+${fmt(v)}</span> ${label}` : '');
   const benefitCard = (b, i) => `<section class="bf ${i >= 4 ? 'extra' : ''}">
@@ -68,6 +80,11 @@ export async function renderLanding(view) {
       ${fair.map((b) => `<tr><td class="l f-who"><a href="#/p/${esc(b.playerId)}/${esc(b.stat)}"><b>${esc(b.name)}</b></a> <span class="dim">${b.team} ${b.home ? 'v' : '@'} ${b.opp}</span></td>
         <td class="l f-pick">${label(b)}${b.side === 'over' ? ` <span class="dim">(${Math.floor(b.line) + 1}+)</span>` : ''}</td><td class="f-ch">${pct(b.pWin, 0)}</td><td class="pos f-bet">${odds(1.03 / b.pWin, 'up')}+</td><td class="dim f-dk">${odds(b.side === 'over' ? b.over : b.under)}</td></tr>`).join('')}</table></div>
       <p class="hint">Chance = ours: a quarter the model, the rest DraftKings' price with its margin removed, because the books' prices have been the better guide in our record. "Bet at" is the price that gives a 3% expected return at that chance: if Sky or bet365 pays that or more, it's value. Overs show the "X+" version Sky sells. Picks from one game tend to win or lose together.</p>
+    </section>` : ''}
+    ${moves.length ? `<section class="card">
+      <div class="card-head"><h3>Line moves today</h3><span class="hint" style="margin:0">since ${hm(moves[0].since)}</span></div>
+      <div class="scroll"><table class="moves">${moveGroups.map(moveRow).join('')}</table></div>
+      <p class="hint">DraftKings' lines that have moved clearly since their first price today, usually after injury news. Bookies don't all move at once: if yours still shows the old line, the side DraftKings moved toward is likely value there. Check the news on the player's page first.</p>
     </section>` : ''}
     ${benefits.length ? `<section class="card">
       <div class="card-head"><h3>Who benefits tonight</h3><span class="hint" style="margin:0">${benefits.length} team${benefits.length === 1 ? '' : 's'} missing rotation players</span></div>

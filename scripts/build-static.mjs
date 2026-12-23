@@ -12,6 +12,7 @@ import { ROOT, config } from '../server/env.mjs';
 import { loadSeason, getSlate, getInjuries, eventProps, today, getLeague, linesFor, injuryFor, averages } from '../server/data/store.mjs';
 import { analyse, DEFAULTS } from '../server/model/index.mjs';
 import { absenceImpact, teamCards, inRotation } from '../server/model/impact.mjs';
+import { lineMoves } from '../server/data/moves.mjs';
 import { mergePicks, gradeRecord } from '../server/model/record.mjs';
 import { quota } from '../server/providers/oddsApi.mjs';
 import { STATS } from '../server/stats.mjs';
@@ -178,6 +179,32 @@ if (ARCHIVE) {
   writeFileSync(join(ARCHIVE, 'picks', `${day}.json`), JSON.stringify(days[day], null, 1));
 }
 const record = gradeRecord(L, days);
+
+// ---------- line moves today: DraftKings' first saved price of the day against now (needs the archive) ----------
+const moves = [];
+let movesSince = null;
+if (ARCHIVE && existsSync(join(ARCHIVE, 'odds', `${day}.jsonl`))) {
+  const first = new Map();
+  for (const ln of readFileSync(join(ARCHIVE, 'odds', `${day}.jsonl`), 'utf8').split('\n')) {
+    if (!ln) continue;
+    let snap; try { snap = JSON.parse(ln); } catch { continue; }
+    if (snap.source !== 'draftkings-espn' || !snap.gameId) continue;
+    const cur = first.get(snap.gameId);
+    if (!cur || snap.fetchedAt < cur.fetchedAt) first.set(snap.gameId, snap);
+  }
+  for (const g of slates[day]) {
+    const early = first.get(g.gameId), now = odds.games[g.gameId];
+    if (!early || !now || early.fetchedAt >= odds.fetchedAt) continue;
+    if (!movesSince || early.fetchedAt < movesSince) movesSince = early.fetchedAt;
+    for (const m of lineMoves(early.rows, now.rows.filter((r) => r.book === 'draftkings'))) {
+      const p = L.players.get(m.playerId);
+      if (!p || OUT.test(injuryFor(injuries, p)?.status || '')) continue;
+      moves.push({ ...m, name: p.name, team: p.team, opp: p.team === g.home ? g.away : g.home, home: p.team === g.home, tipoff: g.tipoff, since: early.fetchedAt });
+    }
+  }
+  moves.sort((a, b) => b.size - a.size);
+}
+console.log(`line moves: ${moves.length} since ${movesSince || 'n/a'}`);
 writeFileSync(join(DIST, 'data', 'record.json'), JSON.stringify({ ...record, archived: Boolean(ARCHIVE), generated: new Date().toISOString() }));
 console.log(`record: ${record.overall.settled} settled picks since ${record.since || 'n/a'}, hit ${record.overall.hitRate == null ? '–' : (record.overall.hitRate * 100).toFixed(1) + '%'}`);
 
@@ -220,7 +247,7 @@ console.log(`benefits: ${benefits.length} teams with rotation players out, ${ben
 // game cards: the model's projection for tonight (the same numbers as Who benefits), ranked by projected minutes
 const cardsFor = (g, team) => teamCards(L, { date: day, gameId: g.gameId, team, opp: team === g.home ? g.away : g.home, home: team === g.home, tipoff: g.tipoff }, injuries, DEFAULTS);
 writeFileSync(join(DIST, 'data', 'landing.json'), JSON.stringify({
-  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, fair: fairList, benefits,
+  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, fair: fairList, moves: moves.slice(0, 12), benefits,
   // the track record of recommended picks (the rule this list uses), for the line next to its title
   bestRecord: { ...record.recommended, nights: record.nights },
   // compact pool for generated slips, rounded to keep the file small
