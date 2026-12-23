@@ -12,6 +12,7 @@ export async function renderLanding(view) {
   let games;
   try { games = await api('/api/slate/players'); } catch (e) { view.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   const best = games.best || [];
+  const fair = games.fair || [];
   const benefits = games.benefits || [];
   const gain = (v, label) => (v >= 0.5 ? `<span class="pos">+${fmt(v)}</span> ${label}` : '');
   const benefitCard = (b, i) => `<section class="bf ${i >= 4 ? 'extra' : ''}">
@@ -59,6 +60,14 @@ export async function renderLanding(view) {
         <td class="l c-pick">${label(b)}</td><td class="c-price">${odds(b.side === 'over' ? b.over : b.under)}</td><td class="c-model">${pct(b.pWin, 0)}</td><td class="pos c-ev">+${Math.round(b.ev * 100)}%</td><td class="c-conf ${esc((b.confidence || '').toLowerCase())}">${esc((b.confidence || '').toLowerCase())}</td><td class="c-min">${fmt(b.minutes, 0)}</td>
         <td class="c-add">${slipBtn(i, slip.has(legOf(b)))}</td></tr>`).join('')}</table></div>
       <p class="hint">DraftKings prices (US). Medium confidence or better, one pick per player and at most 2 per game (picks from one game share its pace and blowout risk, so they tend to win or lose together). EV is the expected profit per £1 staked. The edge (model chance minus the bookie's fair chance) is a different number: picks where it tops 8% are left out, because a gap that big usually means news the model can't see. Reasons are on each player's page.</p>
+    </section>` : ''}
+    ${fair.length ? `<section class="card">
+      <div class="card-head"><h3>Fair prices tonight</h3>${best.length ? '' : bestRec}</div>
+      ${best.length ? '' : '<p class="fair-lead">No bet beats DraftKings\' own prices tonight. These are the closest: <b>back one only if your bookie pays more than the fair price.</b></p>'}
+      <div class="scroll"><table class="fairp"><tr><th class="l">Player</th><th class="l">Pick</th><th>Chance</th><th>Bet at</th><th>DraftKings</th></tr>
+      ${fair.map((b) => `<tr><td class="l f-who"><a href="#/p/${esc(b.playerId)}/${esc(b.stat)}"><b>${esc(b.name)}</b></a> <span class="dim">${b.team} ${b.home ? 'v' : '@'} ${b.opp}</span></td>
+        <td class="l f-pick">${label(b)}${b.side === 'over' ? ` <span class="dim">(${Math.floor(b.line) + 1}+)</span>` : ''}</td><td class="f-ch">${pct(b.pWin, 0)}</td><td class="pos f-bet">${odds(1.03 / b.pWin, 'up')}+</td><td class="dim f-dk">${odds(b.side === 'over' ? b.over : b.under)}</td></tr>`).join('')}</table></div>
+      <p class="hint">Chance = ours: a quarter the model, the rest DraftKings' price with its margin removed, because the books' prices have been the better guide in our record. "Bet at" is the price that gives a 3% expected return at that chance: if Sky or bet365 pays that or more, it's value. Overs show the "X+" version Sky sells. Picks from one game tend to win or lose together.</p>
     </section>` : ''}
     ${benefits.length ? `<section class="card">
       <div class="card-head"><h3>Who benefits tonight</h3><span class="hint" style="margin:0">${benefits.length} team${benefits.length === 1 ? '' : 's'} missing rotation players</span></div>

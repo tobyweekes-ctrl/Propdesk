@@ -26,8 +26,10 @@ export function quality(ctx, minutes) {
  * @param sp  output of projectStat
  * @param l   { line, over, under, book?, bookTitle? } prices in any format parsePrice accepts
  * @param q   quality() output
+ * @param ref the market's no-vig chance of the over for this line ({ over }), from the other books; defaults to this
+ *            line's own two-sided price with the margin removed
  */
-export function evaluateLine(sp, l, q, cfg) {
+export function evaluateLine(sp, l, q, cfg, ref = null) {
   const over = parsePrice(l.over), under = parsePrice(l.under);
   const line = Number(l.line);
   const p = lineProbs(sp.pmf, line);
@@ -35,17 +37,24 @@ export function evaluateLine(sp, l, q, cfg) {
   const noPush = p.over + p.under;
   const cond = { over: p.over / noPush, under: p.under / noPush };
   const fair = noVig(over, under, { method: cfg.devig, assumedMargin: cfg.assumedMargin });
+  // the market's view of this line: the other books if we have them, else this price itself with its margin removed
+  const mkt = ref?.over != null ? { over: ref.over, under: 1 - ref.over } : fair && !fair.estimated ? fair : null;
+  // edge: the model against the market
   const edge = {
-    over: fair?.over != null ? cond.over - fair.over : null,
-    under: fair?.under != null ? cond.under - fair.under : null,
+    over: mkt ? cond.over - mkt.over : fair?.over != null ? cond.over - fair.over : null,
+    under: mkt ? cond.under - mkt.under : fair?.under != null ? cond.under - fair.under : null,
   };
-  const ev = { over: expectedValue(p.over, p.push, over), under: expectedValue(p.under, p.push, under) };
+  // our chance: the model blended with the market (cfg.modelWeight), the market having been the better guide
+  const w = cfg.modelWeight ?? 1;
+  const bet = mkt && w < 1 ? { over: w * cond.over + (1 - w) * mkt.over } : { over: cond.over };
+  bet.under = 1 - bet.over;
+  const ev = { over: expectedValue(bet.over * noPush, p.push, over), under: expectedValue(bet.under * noPush, p.push, under) };
 
   const sides = ['over', 'under'].filter((s) => edge[s] != null);
   const best = sides.sort((a, b) => edge[b] - edge[a])[0] || null;
   // a price that hasn't changed for hours can't be trusted as tonight's price, so it can't be the pick
   const passes = best && !l.stale && edge[best] >= cfg.threshold && ev[best] >= cfg.minEv;
-  const disagree = Boolean(best && fair && !fair.estimated && edge[best] > cfg.marketDisagreement);
+  const disagree = Boolean(best && mkt && edge[best] > cfg.marketDisagreement);
   const side = passes && !disagree ? best : null;
   let confidence = null;
   if (side) {
@@ -57,7 +66,7 @@ export function evaluateLine(sp, l, q, cfg) {
     bestOver: Boolean(l.bestOver), bestUnder: Boolean(l.bestUnder),
     line, over, under,
     model: { over: p.over, under: p.under, push: p.push },
-    fair, edge, ev,
+    bet, ref: mkt, fair, edge, ev,
     verdict: side ? side.toUpperCase() : disagree ? 'CHECK' : 'PASS',
     stale: Boolean(l.stale), ageMin: l.ageMin ?? null,
     side, confidence, disagree,
@@ -67,7 +76,17 @@ export function evaluateLine(sp, l, q, cfg) {
 
 /** Evaluate every line; the headline is the recommended line with the highest EV. */
 export function evaluateMarket(sp, lines, q, cfg) {
-  const evals = lines.map((l) => evaluateLine(sp, l, q, cfg));
+  // market consensus: the median no-vig chance across books on the most-priced line (server/model/consensus.mjs)
+  const consensus = marketConsensus(lines, { minBooks: cfg.consensusMinBooks });
+  // each line's market: the other books at that line (a book in the consensus is judged without itself; your own
+  // line against all of them), else nothing (its own price stands in)
+  const refFor = (l) => {
+    if (!consensus || l.line !== consensus.line) return null;
+    const own = l.source !== 'manual' && l.source !== 'preview' && consensus.byBook.find((b) => b.book === (l.bookTitle || l.book));
+    if (own) return own.others ? { over: own.othersOver } : null;
+    return { over: consensus.over };
+  };
+  const evals = lines.map((l) => evaluateLine(sp, l, q, cfg, refFor(l)));
   // a line being typed in (preview) is shown on its own; it never becomes the headline
   const real = evals.filter((e) => e.source !== 'preview');
   const recs = real.filter((e) => e.side);
@@ -75,8 +94,6 @@ export function evaluateMarket(sp, lines, q, cfg) {
   const headline = recs.sort((a, b) => b.ev[b.side] - a.ev[a.side])[0]
     || real.filter((e) => !e.stale).sort((a, b) => (b.leanEdge ?? -1) - (a.leanEdge ?? -1))[0]
     || real[0] || null;
-  // market consensus: the median no-vig chance across books on the most-priced line (server/model/consensus.mjs)
-  const consensus = marketConsensus(lines, { minBooks: cfg.consensusMinBooks });
   return { evals, headline, consensus };
 }
 

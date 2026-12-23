@@ -28,6 +28,7 @@ const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : def; };
 const overrides = args.flatMap((a, i) => (a === '--set' ? [parseOverride(args[i + 1])] : []));
 const cfg = overrides.reduce((c, o) => mergeConfig(c, o), DEFAULTS);
+const modelOnly = mergeConfig(cfg, { modelWeight: 1 });
 const quiet = args.includes('--quiet');
 const season = opt('season', prevSeason(seasonOf(today())));
 const stats = opt('stats', Object.keys(STATS).join(',')).split(',');
@@ -94,7 +95,8 @@ for (const date of testDates) {
         if (!sp) continue;
         const actual = statValue(row, stat);
         const line = estimatedLine(ctx, stat);
-        const e = evaluateLine(sp, { line, over: EST_PRICE, under: EST_PRICE }, q, cfg);
+        // estimated lines are not a market: judge the model alone here (no blend toward a made-up 50/50 price)
+        const e = evaluateLine(sp, { line, over: EST_PRICE, under: EST_PRICE }, q, modelOnly);
         const v = (rs) => mean(rs.map((r) => statValue(r, stat)));
         rec.push({
           date, stat, player: row.playerId, actual, mean: sp.mean, sd: sp.sd, minProj: pp.minutes.proj, minActual: row.min,

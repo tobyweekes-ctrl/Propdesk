@@ -64,7 +64,8 @@ test('no-vig removes the margin; one-sided uses the assumed margin', () => {
 test('verdict respects the threshold and EV; confidence scales with edge', () => {
   const sp = { pmf: countPmf(25, 0.03, 120) }; // mean 25
   const q = { score: 1, notes: [] };
-  const cfg = DEFAULTS;
+  // the threshold / EV / disagreement rules on the model's own chance (the market blend is tested in blend.test.mjs)
+  const cfg = mergeConfig(DEFAULTS, { modelWeight: 1 });
   // an edge over the 8% disagreement bar against a fair two-sided market is a warning, not a pick
   const huge = evaluateLine(sp, { line: 20.5, over: 1.91, under: 1.91 }, q, cfg);
   assert.deepEqual([huge.verdict, huge.side, huge.disagree], ['CHECK', null, true]);

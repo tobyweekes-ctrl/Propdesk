@@ -141,6 +141,8 @@ td.why { text-align: left; white-space: normal; color: var(--dim); font: 12px va
 .gen-odds { font: 700 22px/1.15 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
 .proj-note { margin: 0; padding: 8px 14px 10px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--faint); }
 .best-rec { margin: 0; text-decoration: none; }
+.fair-lead { margin: 0 0 8px; font: 13px var(--sans); }
+table.fairp a { text-decoration: none; }
 .best-rec:hover { text-decoration: underline; }
 .gen-all { margin-top: 18px; }
 .gen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
@@ -412,6 +414,13 @@ svg .season-label.strong { fill: var(--dim); font-weight: 600; }
   table.best .c-price { grid-area: price; } table.best .c-model { grid-area: model; } table.best .c-ev { grid-area: ev; }
   table.best .c-model::after { content: ' model'; color: var(--faint); } table.best .c-ev::after { content: ' EV'; color: var(--faint); }
   table.best .c-min { display: none; }
+  table.fairp tr:first-child { display: none; }
+  table.fairp tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who who' 'pick bet' 'ch dk'; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.fairp td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  table.fairp .f-who { grid-area: who; } table.fairp .f-pick { grid-area: pick; font-weight: 600; }
+  table.fairp .f-bet { grid-area: bet; text-align: right; font-weight: 700; } table.fairp .f-bet::before { content: 'bet at '; color: var(--faint); font-weight: 400; }
+  table.fairp .f-ch { grid-area: ch; } table.fairp .f-ch::after { content: ' chance'; color: var(--faint); }
+  table.fairp .f-dk { grid-area: dk; text-align: right; } table.fairp .f-dk::before { content: 'DraftKings '; }
   table.best .c-conf { grid-area: conf; justify-self: end; font: 11px var(--mono); color: var(--dim); }
   table.best .c-conf::before { content: '●'; margin-right: 4px; color: var(--warn); }
   table.best .c-conf.high::before { color: var(--pos); }

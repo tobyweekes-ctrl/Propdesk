@@ -15,6 +15,13 @@ export const DEFAULTS = {
   // Books needed on the same line, both sides priced, before the market consensus counts as reliable (the
   // DCRACKS guide's rule: one or two prices are too easily one book's mistake or a stale line).
   consensusMinBooks: 3,
+  // Our chance = modelWeight x model + the rest x the market (other books' consensus, else the line's own no-vig
+  // price). Evidence, the public record (2,952 graded picks, 27 Oct - 7 Dec 2026): picks won 48.7% where the model
+  // said 55.6% and DraftKings' fair price said 48.8%; return -7.6%. Log loss by model weight: 1 -> 0.6974, 0.75 ->
+  // 0.6932, 0.5 -> 0.6903, 0.25 -> 0.6885, 0 -> 0.6879. 0.25 is close to the best and keeps a model view on lines
+  // with no market. With DraftKings as the only book, its own prices are rarely value now; your bookie's price
+  // above the fair one is.
+  modelWeight: 0.25,
 
   // Last season vs this season: weight on this season = n / (n + k), n = games this season
   blend: {

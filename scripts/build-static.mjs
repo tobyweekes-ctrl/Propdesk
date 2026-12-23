@@ -124,14 +124,19 @@ for (const g of slates[day]) {
       if (ls) {
         pool.push({
           gameId: g.gameId, playerId: id, name: p.name, team: p.team, stat, line: h.line, book: h.bookTitle, over: h.over, under: h.under,
-          side, leanSide: ls, pLean: h.model[ls], evLean: h.ev[ls], verdict: h.verdict, stale: false,
+          side, leanSide: ls, pLean: (h.bet || h.model)[ls], evLean: h.ev[ls], verdict: h.verdict, stale: false,
         });
       }
+      // tracked: the pick if there is one, else the side we lean to (unless model and market disagree too much to
+      // trust either), so the public record keeps measuring whether our chances come true
+      const tracked = side || (h.verdict !== 'CHECK' ? ls : null);
+      const ch = h.bet || h.model;
       picks.push({
         date: day, gameId: g.gameId, tipoff: g.tipoff, playerId: id, name: p.name, team: p.team, opp: game.opp, home: game.home,
-        stat, line: h.line, book: h.bookTitle, over: h.over, under: h.under, side,
-        verdict: h.verdict, confidence: h.confidence, pWin: side ? h.model[side] : null,
-        edge: h.leanEdge, ev: side ? h.ev[side] : null, minutes: a.projection.minutes.proj, projection: a.projection.mean,
+        stat, line: h.line, book: h.bookTitle, over: h.over, under: h.under, side: tracked, tracked: side ? 'pick' : tracked ? 'lean' : null,
+        verdict: h.verdict, confidence: h.confidence, pWin: tracked ? ch[tracked] : null,
+        model: tracked ? h.model[tracked] / (h.model.over + h.model.under) : null, market: tracked && h.ref ? h.ref[tracked] : null,
+        edge: h.leanEdge, ev: tracked ? h.ev[tracked] : null, minutes: a.projection.minutes.proj, projection: a.projection.mean,
       });
     }
   }
@@ -140,13 +145,22 @@ for (const g of slates[day]) {
 // one per player (picks on one player win or lose together) and at most 2 per game (a game's pace and blowout
 // risk move all its picks together, so a list from one game is one bet, not several)
 const seenBest = new Set(), perGame = new Map();
-const best = picks.filter((x) => x.side && (x.confidence === 'MEDIUM' || x.confidence === 'HIGH')).sort((a, b) => b.ev - a.ev)
+const best = picks.filter((x) => x.tracked === 'pick' && (x.confidence === 'MEDIUM' || x.confidence === 'HIGH')).sort((a, b) => b.ev - a.ev)
   .filter((x) => {
     if (seenBest.has(x.playerId) || (perGame.get(x.gameId) || 0) >= 2) return false;
     seenBest.add(x.playerId); perGame.set(x.gameId, (perGame.get(x.gameId) || 0) + 1);
     return true;
   }).slice(0, 12);
-console.log(`picks: ${picks.filter((x) => x.side).length} published (${picks.length} lines priced), ${picks.filter((x) => x.verdict === 'CHECK').length} flagged CHECK`);
+// fair prices tonight: where DraftKings' price is closest to our fair price (chance blended with the market), so a
+// slightly better price at your bookie makes it value; more likely than not, one per player, at most 2 per game
+const seenFair = new Set(), fairGame = new Map();
+const fairList = picks.filter((x) => x.tracked && x.pWin >= 0.5 && x.ev != null).sort((a, b) => b.ev - a.ev)
+  .filter((x) => {
+    if (seenFair.has(x.playerId) || (fairGame.get(x.gameId) || 0) >= 2) return false;
+    seenFair.add(x.playerId); fairGame.set(x.gameId, (fairGame.get(x.gameId) || 0) + 1);
+    return true;
+  }).slice(0, 12);
+console.log(`picks: ${picks.filter((x) => x.tracked === 'pick').length} published, ${picks.filter((x) => x.tracked === 'lean').length} leans tracked (${picks.length} lines priced), ${picks.filter((x) => x.verdict === 'CHECK').length} flagged CHECK`);
 
 // ---------- archive + public record ----------
 // ARCHIVE_DIR is the checked-out "data" branch in CI; each day's picks keep their first price and closing price
@@ -206,7 +220,7 @@ console.log(`benefits: ${benefits.length} teams with rotation players out, ${ben
 // game cards: the model's projection for tonight (the same numbers as Who benefits), ranked by projected minutes
 const cardsFor = (g, team) => teamCards(L, { date: day, gameId: g.gameId, team, opp: team === g.home ? g.away : g.home, home: team === g.home, tipoff: g.tipoff }, injuries, DEFAULTS);
 writeFileSync(join(DIST, 'data', 'landing.json'), JSON.stringify({
-  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, benefits,
+  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, fair: fairList, benefits,
   // the track record of recommended picks (the rule this list uses), for the line next to its title
   bestRecord: { ...record.recommended, nights: record.nights },
   // compact pool for generated slips, rounded to keep the file small

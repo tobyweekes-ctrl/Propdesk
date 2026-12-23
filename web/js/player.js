@@ -150,16 +150,23 @@ const pOverLine = (pmf, line) => pAtLeast(pmf, Math.floor(line) + 1);
 // the price at which a side becomes a bet: model chance at least the edge bar above the price's chance
 const poss = (n) => `${esc(n)}${/s$/i.test(n) ? "'" : "'s"}`;
 // the price at which a side becomes a pick: it must clear both bars the verdict uses (edge and expected return)
-const valueAt = (p, a) => (p - a.config.threshold > 0.02 ? Math.max(1 / (p - a.config.threshold), (1 + (a.config.minEv ?? 0)) / p) : null);
+// with a market price the model's lean against it is fixed (edge), so a bet needs that lean plus a price that gives
+// 3%+ on our chance; with no market (the model's own line) the edge is against the price itself
+const valueAt = (p, a, e = null, side = null) => (e?.ref
+  ? (e.edge[side] >= a.config.threshold ? (1 + (a.config.minEv ?? 0)) / p : null)
+  : (p - a.config.threshold > 0.02 ? Math.max(1 / (p - a.config.threshold), (1 + (a.config.minEv ?? 0)) / p) : null));
+// our chance: the model blended with the market (cfg.modelWeight); the model alone where there is no market
+const chance = (e) => e.bet || e.model;
+const blendNote = (e, side) => (e.bet && e.ref ? `Our chance ${pct(e.bet[side], 0)} = ${Math.round((S.res.analysis.config.modelWeight ?? 1) * 100)}% model (${pct(e.model[side] / Math.max(1e-9, e.model.over + e.model.under), 0)}) + the rest market (${pct(e.ref[side], 0)}): the books' prices have been the better guide in our record.` : '');
 
 // a pick on the less likely side is a price call, not a forecast: say so in words
 function underdogNote(side, h, price, need) {
   const other = side === 'over' ? 'under' : 'over';
   const otherPrice = side === 'over' ? h.under : h.over;
-  const head = `The model thinks the ${other} is more likely (${pct(h.model[other], 0)}), but at ${odds(otherPrice)} the ${other} is priced as if it were ${pct(1 / otherPrice, 0)} likely, so it's poor value. `;
+  const head = `We think the ${other} is more likely (${pct(chance(h)[other], 0)}), but at ${odds(otherPrice)} the ${other} is priced as if it were ${pct(1 / otherPrice, 0)} likely, so it's poor value. `;
   return need
-    ? `${head}The ${side} at ${odds(price)} needs to land ${pct(1 / price, 0)} of the time to break even and the model gives it ${pct(h.model[side], 0)}: close to break-even, so no bet. It would be value from ${odds(need, 'up')}.`
-    : `${head}The ${side} at ${odds(price)} needs to land only ${pct(1 / price, 0)} of the time to break even and the model gives it ${pct(h.model[side], 0)}. A value bet that still loses more often than it wins.`;
+    ? `${head}The ${side} at ${odds(price)} needs to land ${pct(1 / price, 0)} of the time to break even and we give it ${pct(chance(h)[side], 0)}: close to break-even, so no bet. It would be value from ${odds(need, 'up')}.`
+    : `${head}The ${side} at ${odds(price)} needs to land only ${pct(1 / price, 0)} of the time to break even and we give it ${pct(chance(h)[side], 0)}. A value bet that still loses more often than it wins.`;
 }
 
 // why the pick got the confidence it did (same rule as server/model/evaluate.mjs)
@@ -184,34 +191,34 @@ function verdictCard(a) {
   if (side) {
     const price = side === 'over' ? h.over : h.under;
     // a bet on the less likely side is a price call: the headline says VALUE so it doesn't read as a forecast
-    word = `${h.model[side] < 0.5 ? 'VALUE ' : ''}${side.toUpperCase()} ${fmt(h.line)}`;
+    word = `${chance(h)[side] < 0.5 ? 'VALUE ' : ''}${side.toUpperCase()} ${fmt(h.line)}`;
     sub = `${esc(h.bookTitle)} · ${odds(price)} · ${h.confidence.toLowerCase()} confidence`;
     style = h.confidence === 'LOW' ? 'lean' : 'bet';
-    stats = `<div><dt>Model ${side}</dt><dd>${pct(h.model[side])}</dd></div><div><dt>Edge</dt><dd>${edge(h.leanEdge)}</dd></div><div><dt>Value (EV)</dt><dd>${edge(h.ev[side])}</dd></div>`;
-    if (h.model[side] < 0.5) note = underdogNote(side, h, price);
+    stats = `<div><dt>Our chance ${side}</dt><dd>${pct(chance(h)[side])}</dd></div><div><dt>Edge</dt><dd>${edge(h.leanEdge)}</dd></div><div><dt>Value (EV)</dt><dd>${edge(h.ev[side])}</dd></div>`;
+    if (chance(h)[side] < 0.5) note = underdogNote(side, h, price);
   } else if (h) {
     // a priced line without a bet: say which way the model leans and what price would make it one
     const ls = h.leanSide || (h.model.over >= h.model.under ? 'over' : 'under');
-    const pm = h.model[ls];
+    const pm = chance(h)[ls];
     const price = ls === 'over' ? h.over : h.under;
-    const need = valueAt(pm, a);
+    const need = valueAt(pm, a, h, ls);
     const fairish = (h.leanEdge ?? 0) < 0.01;
     word = check ? 'CHECK NEWS' : h.stale ? `STALE · ${ls.toUpperCase()} ${fmt(h.line)}` : fairish ? `FAIR AT ${fmt(h.line)}` : `LEAN ${ls.toUpperCase()} ${fmt(h.line)}`;
-    sub = check ? `Model ${ls} ${pct(pm, 0)} vs ${esc(h.bookTitle)} ${pct(pm - h.leanEdge, 0)}: likely news the model can't see`
+    sub = check ? `Model ${ls} ${pct(h.model[ls] / (h.model.over + h.model.under), 0)} vs the market ${pct(h.ref?.[ls] ?? pm - h.leanEdge, 0)}: likely news the model can't see`
       : h.stale ? `${poss(h.bookTitle)} price hasn't moved for ${dur(h.ageMin)}: check your bookie's current price`
         : fairish ? `${esc(h.bookTitle)} have priced it right: no side clears the ${bar} edge bar`
           : `${esc(h.bookTitle)} ${odds(price)} is too short to bet${need ? `. Value from ${odds(need, 'up')}` : ''}`;
     style = check ? 'warnv' : 'soft';
-    stats = `<div><dt>Model ${ls}</dt><dd>${pct(pm)}</dd></div><div><dt>Fair price</dt><dd>${odds(1 / pm, 'up')}</dd></div>${check ? '' : `<div><dt>Bet ${ls} at</dt><dd class="pos">${need ? `${odds(need, 'up')}+` : '–'}</dd></div>`}`;
+    stats = `<div><dt>Our chance ${ls}</dt><dd>${pct(pm)}</dd></div><div><dt>Fair price</dt><dd>${odds(1 / pm, 'up')}</dd></div>${check ? '' : `<div><dt>Bet ${ls} at</dt><dd class="pos">${need ? `${odds(need, 'up')}+` : '–'}</dd></div>`}`;
     if (!check && !h.stale && !fairish && pm < 0.5) {
       // the value side is the less likely one and there's no bet: lead with the likely side, so the headline
       // and the numbers agree, and give the price that would make either side a bet
       const likely = ls === 'over' ? 'under' : 'over';
-      const pl = h.model[likely], likelyPrice = likely === 'over' ? h.over : h.under;
-      const needLikely = valueAt(pl, a);
+      const pl = chance(h)[likely], likelyPrice = likely === 'over' ? h.over : h.under;
+      const needLikely = valueAt(pl, a, h, likely);
       word = pl < 0.53 ? `COIN FLIP AT ${fmt(h.line)}` : `${likely.toUpperCase()} ${fmt(h.line)} LIKELY`;
       sub = `No bet: ${esc(h.bookTitle)} ${odds(likelyPrice)} for the ${likely} is too short${needLikely ? ` (value from ${odds(needLikely, 'up')})` : ''}${need ? `; the ${ls} would be value from ${odds(need, 'up')}` : ''}`;
-      stats = `<div><dt>Model ${likely}</dt><dd>${pct(pl)}</dd></div><div><dt>Fair price</dt><dd>${odds(1 / pl, 'up')}</dd></div><div><dt>Bet ${likely} at</dt><dd class="pos">${needLikely ? `${odds(needLikely, 'up')}+` : '–'}</dd></div><div><dt>Bet ${ls} at</dt><dd class="pos">${need ? `${odds(need, 'up')}+` : '–'}</dd></div>`;
+      stats = `<div><dt>Our chance ${likely}</dt><dd>${pct(pl)}</dd></div><div><dt>Fair price</dt><dd>${odds(1 / pl, 'up')}</dd></div><div><dt>Bet ${likely} at</dt><dd class="pos">${needLikely ? `${odds(needLikely, 'up')}+` : '–'}</dd></div><div><dt>Bet ${ls} at</dt><dd class="pos">${need ? `${odds(need, 'up')}+` : '–'}</dd></div>`;
       note = underdogNote(ls, h, price, need);
     }
     if (check) note = `When the model disagrees with a two-sided bookmaker price by more than ${pct(a.config.marketDisagreement ?? 0.08, 0)}, the bookmaker is usually reacting to something the model can't see: a role change, an injury, a minutes limit. Check the news before treating it as value.`;
@@ -237,6 +244,7 @@ function verdictCard(a) {
     ${side ? `<div class="v-actions"><button class="btn" data-addh="1">+ Add ${side} ${fmt(h.line)} to slip</button></div>` : ''}
     ${note ? `<p class="v-notes">${note}</p>` : ''}
     ${side ? `<p class="v-notes">${confidenceWhy(h, a)}</p>` : ''}
+    ${h && !check && blendNote(h, side || h.leanSide || 'over') ? `<p class="v-notes">${blendNote(h, side || h.leanSide || 'over')}</p>` : ''}
     <p class="v-notes">Data quality ${Math.round(a.quality.score * 100)}%${a.quality.notes.length ? ` · ${a.quality.notes.map(esc).join(' · ')}` : ''}</p>
   </div>`;
 }
@@ -265,12 +273,12 @@ function lineRow(e) {
   else if (e.open?.over && e.open.over !== e.over) mv = `${e.over < e.open.over ? '▲ over shortened' : '▼ over drifted'} from ${odds(e.open.over)}`;
   const age = e.source === 'manual' || e.source === 'preview' || e.ageMin == null ? '' : `changed ${ago(e.ageMin)}`;
   const btn = (side) => `<button class="sbtn ${e.side === side ? 'pick' : ''} ${(side === 'over' ? e.bestOver : e.bestUnder) ? 'best' : ''}" data-add="${esc(e.id)}" data-side="${side}" aria-label="Add ${side} ${e.line} to slip">
-      <span>${side}</span><b>${odds(side === 'over' ? e.over : e.under)}</b><small>${pct(e.model[side], 0)}</small></button>`;
+      <span>${side}</span><b>${odds(side === 'over' ? e.over : e.under)}</b><small>${pct(chance(e)[side], 0)}</small></button>`;
   return `<div class="lrow ${e.side ? 'rec' : ''} ${e.stale ? 'stale' : ''} ${e.line === S.selLine ? 'sel' : ''}" data-line="${e.line}" data-row="${esc(e.id)}" tabindex="0" title="Tap to chart this line">
     <div class="who">${esc(e.bookTitle)}${tag}${e.stale ? '<span class="tag">stale</span>' : ''}<small>${[mv, age].filter(Boolean).join(' · ') || '&nbsp;'}</small></div>
     <div class="ln">${fmt(e.line)}</div>
     <div class="side-btns">${btn('over')}${btn('under')}</div>
-    <div class="lmeta"><span>Pick <b class="${e.side ? 'pos' : e.verdict === 'CHECK' ? 'warn' : 'dim'}">${e.side ? (e.model[e.side] < 0.5 ? `value ${e.side}` : e.verdict) : e.verdict === 'CHECK' ? 'CHECK NEWS' : s && (e.edge[s] ?? 0) >= 0.01 ? (e.model[s] < 0.5 ? 'no bet' : `lean ${s}`) : 'fair'}</b></span><span>Edge ${s ? `${s} ${edge(e.edge[s])}` : '–'}</span><span>EV ${edge(s ? e.ev[s] : null)}</span>${e.source === 'manual' ? `<button class="mini ghost" data-del="${esc(e.id)}">remove</button>` : ''}</div>
+    <div class="lmeta"><span>Pick <b class="${e.side ? 'pos' : e.verdict === 'CHECK' ? 'warn' : 'dim'}">${e.side ? (chance(e)[e.side] < 0.5 ? `value ${e.side}` : e.verdict) : e.verdict === 'CHECK' ? 'CHECK NEWS' : s && (e.edge[s] ?? 0) >= 0.01 ? (chance(e)[s] < 0.5 ? 'no bet' : `lean ${s}`) : 'fair'}</b></span><span>Edge ${s ? `${s} ${edge(e.edge[s])}` : '–'}</span><span>EV ${edge(s ? e.ev[s] : null)}</span>${e.source === 'manual' ? `<button class="mini ghost" data-del="${esc(e.id)}">remove</button>` : ''}</div>
     ${(() => { const v = vsMarket(e); return v ? `<div class="lmarket ${v.reliable ? '' : 'dim'}">Vs ${v.books} other book${v.books === 1 ? '' : 's'}: over ${edge(v.over)} · under ${edge(v.under)}${v.reliable ? '' : ' <span class="dim">(too few books to trust)</span>'}</div>` : ''; })()}
   </div>`;
 }
@@ -299,20 +307,31 @@ function judge(p, dec, minEv) {
   const ev = p * dec - 1;
   return { ev, verdict: ev >= minEv ? 'VALUE' : ev >= 0 ? 'FAIR' : 'AVOID' };
 }
+// our chance of k or more: the model blended with the market's price for it (DraftKings' k+ price with an assumed
+// margin taken off, or the main line's consensus when k is the line's over), the model alone with neither
+function chanceAtLeast(a, k) {
+  const pm = pAtLeast(a.projection.pmf, k);
+  const w = a.config.modelWeight ?? 1;
+  const dk = (S.res.ladder || []).find((l) => l.k === k && !l.stale);
+  const c = a.consensus;
+  const mkt = dk ? 1 / dk.price / 1.05 : c && Math.floor(c.line) + 1 === k ? c.over : null;
+  return mkt == null || w >= 1 ? { p: pm, model: pm, mkt: null } : { p: w * pm + (1 - w) * mkt, model: pm, mkt };
+}
+
 function checkRow(c, i, a) {
-  const pmf = a.projection.pmf;
   const dec = parsePrice(c.price);
-  const p = c.k ? pAtLeast(pmf, Number(c.k)) : null;
+  const ch = c.k ? chanceAtLeast(a, Number(c.k)) : null;
+  const p = ch ? ch.p : null;
   let out = '<span class="dim">Enter a threshold and a price, e.g. 20+ at 5/1</span>';
   if (p != null) {
     const fair = p > 0 ? 1 / p : null;
-    out = `Model <b>${p < 0.001 ? '<0.1%' : pct(p)}</b> · fair <b>${fair && fair < 1000 ? odds(fair, 'up') : '1000/1+'}</b>`;
+    out = `${ch.mkt != null ? 'Our chance' : 'Model'} <b>${p < 0.001 ? '<0.1%' : pct(p)}</b> · fair <b>${fair && fair < 1000 ? odds(fair, 'up') : '1000/1+'}</b>${ch.mkt != null ? ` <span class="dim">(model ${pct(ch.model, 0)}, market ${pct(ch.mkt, 0)})</span>` : ''}`;
     if (dec) {
       const j = judge(p, dec, a.config.minEv);
       const low = j.verdict === 'VALUE' && a.quality.score < 0.5 ? ' <span class="dim">(low confidence)</span>' : '';
       out += ` · bookie ${pct(1 / dec)} · EV <b class="${j.ev >= 0 ? 'pos' : 'neg'}">${signed(j.ev * 100, 0)}%</b> <span class="chip ${j.verdict.toLowerCase()}">${j.verdict}</span>${low}`;
     }
-    if (dec && p - 1 / dec > (a.config.marketDisagreement ?? 0.08)) out += '<br><span class="warn">Big gap between the model and this price: check team news before trusting it.</span>';
+    if (dec && ch.model - (ch.mkt ?? 1 / dec) > (a.config.marketDisagreement ?? 0.08)) out += '<br><span class="warn">Big gap between the model and the market: check team news before trusting it.</span>';
     const dk = (S.res.ladder || []).find((l) => l.k === Number(c.k));
     if (dk) out += `<br><span class="dim">DraftKings: ${odds(dk.price)} for ${c.k}+${dk.stale ? ` (unchanged for ${dur(dk.ageMin)}, may be out of date)` : dec ? (dec > dk.price ? ', so your price beats it' : dec < dk.price ? ', so theirs is better' : ', the same') : ''}</span>`;
   }
@@ -335,12 +354,12 @@ function checkCard(a) {
   for (let k = 1; k < pmf.length; k++) { const p = pAtLeast(pmf, k); if (p < 0.93 && p > 0.02) ks.add(k); }
   const sorted = [...ks].sort((x, y) => x - y).filter((k, i, arr) => dk.has(k) || arr.length <= 14 || i % Math.ceil(arr.length / 14) === 0);
   const rows = sorted.map((k) => {
-    const p = pAtLeast(pmf, k);
+    const ch = chanceAtLeast(a, k), p = ch.p;
     const l = dk.get(k);
     const price = l?.price;
     let j = price && !l.stale ? judge(p, price, a.config.minEv) : null;
     // one-sided prices carry a margin, so a gap beyond the bar after that is a warning, not value
-    if (j && p - 1 / price > gapBar) j = { ...j, verdict: 'CHECK' };
+    if (j && ch.model - 1 / price > gapBar) j = { ...j, verdict: 'CHECK' };
     const tag = !price ? '' : l.stale ? `<span class="dim" title="price unchanged for ${dur(l.ageMin)}">stale</span>` : j ? `<span class="chip ${j.verdict === 'CHECK' ? 'fair' : j.verdict.toLowerCase()}">${j.verdict}</span>` : '';
     return `<tr class="${j?.verdict === 'VALUE' ? 'val' : ''} ${l?.stale ? 'stale' : ''}"><td class="k">${k}+</td><td>${pct(p, 0)}</td><td>${p > 0.001 ? odds(1 / p, 'up') : '–'}</td><td>${price ? odds(price) : '<span class="dim">–</span>'}</td>
       <td>${tag}</td><td>${price && !l.stale ? `<button class="mini" data-ladd="${k}" data-price="${price}">+ Slip</button>` : ''}</td></tr>`;
@@ -350,9 +369,9 @@ function checkCard(a) {
     <div class="check-rows">${S.checks.map((c, i) => checkRow(c, i, a)).join('')}</div>
     <div class="slip-actions"><button class="mini" id="cmore">+ Add another price</button></div>
     ${thin}
-    <h3 style="margin:18px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--faint)">Ladder: model vs DraftKings</h3>
-    <div class="scroll"><table class="ladder"><tr><th class="l">${short()}</th><th>Model</th><th>Fair</th><th>DraftKings</th><th></th><th></th></tr>${rows}</table></div>
-    <p class="hint">"20+" means 20 or more. Fair = the price at which the model sees no edge. VALUE = at least ${pct(a.config.minEv, 0)} expected return, the same bar as the verdict.</p>`;
+    <h3 style="margin:18px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--faint)">Ladder: our fair price vs DraftKings</h3>
+    <div class="scroll"><table class="ladder"><tr><th class="l">${short()}</th><th>Chance</th><th>Fair</th><th>DraftKings</th><th></th><th></th></tr>${rows}</table></div>
+    <p class="hint">"20+" means 20 or more. Chance = ours: ${Math.round((a.config.modelWeight ?? 1) * 100)}% the model, the rest DraftKings' own price for it (margin taken off), since the books have been the better guide. Fair = the price at which that chance breaks even: <b>if your bookie (Sky, bet365) pays more than Fair, it's value</b>. VALUE = at least ${pct(a.config.minEv, 0)} expected return.</p>`;
 }
 
 // ---------- context panel ----------
