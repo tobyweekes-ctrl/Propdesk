@@ -11777,7 +11777,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.1,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "4433083|pts|DraftKings|16.5": {
@@ -11810,7 +11810,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "4433083|ast|DraftKings|6.5": {
@@ -11909,7 +11909,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "4396971|pra|DraftKings|31.5": {
@@ -12536,7 +12536,7 @@
   "close": {
    "over": 1.6666666666666665,
    "under": 2.1,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "3032979|fg3m|DraftKings|0.5": {
@@ -12833,7 +12833,7 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "4576060|ra|DraftKings|9.5": {
@@ -17255,7 +17255,7 @@
   "close": {
    "over": 1.8,
    "under": 1.9523809523809523,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "6583|pts|DraftKings|22.5": {
@@ -18212,7 +18212,7 @@
   "close": {
    "over": 1.7272727272727273,
    "under": 2,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "4433083|pr|DraftKings|20.5": {
@@ -18245,7 +18245,7 @@
   "close": {
    "over": 1.9090909090909092,
    "under": 1.8,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
   }
  },
  "3134908|pr|DraftKings|16.5": {
@@ -18674,7 +18674,403 @@
   "close": {
    "over": 1.8333333333333335,
    "under": 1.8333333333333335,
-   "at": "2026-12-27T00:41:23.066Z"
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4395626|pra|DraftKings|16.5": {
+  "date": "2026-12-26",
+  "gameId": "401910192",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4395626",
+  "name": "Tre Jones",
+  "team": "CHI",
+  "opp": "DET",
+  "home": true,
+  "stat": "pra",
+  "line": 16.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "over",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5495786622465557,
+  "model": 0.60654994310387,
+  "market": 0.5305882352941177,
+  "edge": 0.07596170780975231,
+  "ev": -0.05072776521049466,
+  "minutes": 21.464947817670833,
+  "projection": 18.734153019753236,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4432822|reb|DraftKings|2.5": {
+  "date": "2026-12-26",
+  "gameId": "401910192",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4432822",
+  "name": "Isaac Okoro",
+  "team": "CHI",
+  "opp": "DET",
+  "home": true,
+  "stat": "reb",
+  "line": 2.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "over",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5164059341105457,
+  "model": 0.5656237364421829,
+  "market": 0.5,
+  "edge": 0.06562373644218289,
+  "ev": -0.053255787463999504,
+  "minutes": 25.396846051036803,
+  "projection": 3.0667533841279453,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "3138160|pts|DraftKings|8.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "3138160",
+  "name": "Caleb Martin",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "pts",
+  "line": 8.5,
+  "book": "DraftKings",
+  "over": 2,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5549547942285281,
+  "model": 0.6100630793531368,
+  "market": 0.5365853658536586,
+  "edge": 0.07347771349947818,
+  "ev": -0.041441719059815085,
+  "minutes": 24.65211906586167,
+  "projection": 8.124444514095245,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 2,
+   "under": 1.7272727272727273,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "3138160|pra|DraftKings|15.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "3138160",
+  "name": "Caleb Martin",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "pra",
+  "line": 15.5,
+  "book": "DraftKings",
+  "over": 1.9523809523809523,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5483679870504927,
+  "model": 0.601707242319618,
+  "market": 0.5305882352941177,
+  "edge": 0.07111900702550034,
+  "ev": -0.05281893145823985,
+  "minutes": 24.65211906586167,
+  "projection": 14.545270851661197,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.9523809523809523,
+   "under": 1.7272727272727273,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "3138160|ra|DraftKings|6.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "3138160",
+  "name": "Caleb Martin",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "ra",
+  "line": 6.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5130452079772112,
+  "model": 0.5521808319088447,
+  "market": 0.5,
+  "edge": 0.052180831908844705,
+  "ev": -0.05941711870844607,
+  "minutes": 24.65211906586167,
+  "projection": 6.419530398357557,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "3907497|reb|DraftKings|3.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "3907497",
+  "name": "Dejounte Murray",
+  "team": "PHX",
+  "opp": "DAL",
+  "home": false,
+  "stat": "reb",
+  "line": 3.5,
+  "book": "DraftKings",
+  "over": 1.5714285714285714,
+  "under": 2.25,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.4297847560040733,
+  "model": 0.4854941642032091,
+  "market": 0.41121495327102797,
+  "edge": 0.07427921093218115,
+  "ev": -0.032984298990835104,
+  "minutes": 24.79867234187585,
+  "projection": 3.8050366331682093,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.5714285714285714,
+   "under": 2.25,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4066383|pra|DraftKings|23.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4066383",
+  "name": "Miles Bridges",
+  "team": "PHX",
+  "opp": "DAL",
+  "home": false,
+  "stat": "pra",
+  "line": 23.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9523809523809523,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.48630016423240774,
+  "model": 0.5061143625133875,
+  "market": 0.4796954314720812,
+  "edge": 0.02641893104130627,
+  "ev": -0.05055682221291824,
+  "minutes": 30.618703733595343,
+  "projection": 23.904081049211204,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9523809523809523,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4066383|pa|DraftKings|17.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4066383",
+  "name": "Miles Bridges",
+  "team": "PHX",
+  "opp": "DAL",
+  "home": false,
+  "stat": "pa",
+  "line": 17.5,
+  "book": "DraftKings",
+  "over": 1.8,
+  "under": 1.9090909090909092,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.4893721029875543,
+  "model": 0.5016060590090408,
+  "market": 0.48529411764705876,
+  "edge": 0.016311941361981996,
+  "ev": -0.06574416702375996,
+  "minutes": 30.618703733595343,
+  "projection": 17.970966577963072,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.8,
+   "under": 1.9090909090909092,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4278049|pts|DraftKings|12.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4278049",
+  "name": "Daniel Gafford",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "pts",
+  "line": 12.5,
+  "book": "DraftKings",
+  "over": 2,
+  "under": 1.7272727272727273,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.555733221007348,
+  "model": 0.6131767864684164,
+  "market": 0.5365853658536586,
+  "edge": 0.07659142061475788,
+  "ev": -0.04009716371458072,
+  "minutes": 27.04980364626752,
+  "projection": 11.763589793549857,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 2,
+   "under": 1.7272727272727273,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4278402|pts|DraftKings|6.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4278402",
+  "name": "Jordan Goodwin",
+  "team": "PHX",
+  "opp": "DAL",
+  "home": false,
+  "stat": "pts",
+  "line": 6.5,
+  "book": "DraftKings",
+  "over": 1.7272727272727273,
+  "under": 1.9523809523809523,
+  "side": "over",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5327116723098628,
+  "model": 0.5390819833570982,
+  "market": 0.5305882352941177,
+  "edge": 0.008493748062980533,
+  "ev": -0.07986165691932784,
+  "minutes": 22.36639179410525,
+  "projection": 7.783677333941071,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.7272727272727273,
+   "under": 1.9523809523809523,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4278594|ast|DraftKings|2.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4278594",
+  "name": "Naji Marshall",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "ast",
+  "line": 2.5,
+  "book": "DraftKings",
+  "over": 2.25,
+  "under": 1.5333333333333332,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.6131481743217154,
+  "model": 0.668451728123866,
+  "market": 0.5947136563876653,
+  "edge": 0.07373807173620073,
+  "ev": -0.059839466040036426,
+  "minutes": 21.63507853393434,
+  "projection": 2.110005890080672,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 2.25,
+   "under": 1.5333333333333332,
+   "at": "2026-12-27T01:10:40.937Z"
+  }
+ },
+ "4278594|pra|DraftKings|13.5": {
+  "date": "2026-12-26",
+  "gameId": "401910193",
+  "tipoff": "2026-12-27T01:00Z",
+  "playerId": "4278594",
+  "name": "Naji Marshall",
+  "team": "DAL",
+  "opp": "PHX",
+  "home": true,
+  "stat": "pra",
+  "line": 13.5,
+  "book": "DraftKings",
+  "over": 1.8333333333333335,
+  "under": 1.8333333333333335,
+  "side": "under",
+  "tracked": "lean",
+  "verdict": "PASS",
+  "confidence": null,
+  "pWin": 0.5027757669776991,
+  "model": 0.5111030679107966,
+  "market": 0.5,
+  "edge": 0.011103067910796627,
+  "ev": -0.07824442720755159,
+  "minutes": 21.63507853393434,
+  "projection": 14.126209475090857,
+  "recommended": false,
+  "firstSeen": "2026-12-27T01:10:40.937Z",
+  "close": {
+   "over": 1.8333333333333335,
+   "under": 1.8333333333333335,
+   "at": "2026-12-27T01:10:40.937Z"
   }
  }
 }
