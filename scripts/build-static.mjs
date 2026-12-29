@@ -13,7 +13,7 @@ import { loadSeason, getSlate, getInjuries, eventProps, today, getLeague, linesF
 import { analyse, DEFAULTS } from '../server/model/index.mjs';
 import { absenceImpact, teamCards, inRotation } from '../server/model/impact.mjs';
 import { lineMoves } from '../server/data/moves.mjs';
-import { shortlistFor, pickShortlists } from '../server/model/shortlist.mjs';
+import { shortlistFor, pickShortlists, mergeShortlist, gradeShortlists } from '../server/model/shortlist.mjs';
 import { mergePicks, gradeRecord } from '../server/model/record.mjs';
 import { quota } from '../server/providers/oddsApi.mjs';
 import { STATS, statValue } from '../server/stats.mjs';
@@ -173,6 +173,10 @@ const fairList = picks.filter((x) => x.tracked && x.pWin >= 0.5 && x.ev != null)
   }).slice(0, 12);
 console.log(`picks: ${picks.filter((x) => x.tracked === 'pick').length} published, ${picks.filter((x) => x.tracked === 'lean').length} leans tracked (${picks.length} lines priced), ${picks.filter((x) => x.verdict === 'CHECK').length} flagged CHECK`);
 
+// likely picks and long shots from the ladders (record-led: see server/model/shortlist.mjs)
+const shortlists = pickShortlists(short);
+console.log(`shortlists: ${shortlists.likely.length} likely, ${shortlists.long.length} long shots (${short.length} candidates)${shortlists.treble ? `, treble ${shortlists.treble.price.toFixed(2)}` : ''}`);
+
 // ---------- archive + public record ----------
 // ARCHIVE_DIR is the checked-out "data" branch in CI; each day's picks keep their first price and closing price
 const ARCHIVE = process.env.ARCHIVE_DIR ? resolve(process.env.ARCHIVE_DIR) : null;
@@ -189,6 +193,18 @@ if (ARCHIVE) {
   writeFileSync(join(ARCHIVE, 'picks', `${day}.json`), JSON.stringify(days[day], null, 1));
 }
 const record = gradeRecord(L, days);
+// the home page's likely picks, long shots and treble: their own file per day, graded apart from the main record
+const shortDays = {};
+if (ARCHIVE) {
+  mkdirSync(join(ARCHIVE, 'shortlists'), { recursive: true });
+  for (const f of readdirSync(join(ARCHIVE, 'shortlists')).filter((x) => /^\d{4}-\d{2}-\d{2}\.json$/.test(x))) {
+    shortDays[f.slice(0, 10)] = JSON.parse(readFileSync(join(ARCHIVE, 'shortlists', f), 'utf8'));
+  }
+  shortDays[day] = mergeShortlist(shortDays[day], shortlists, new Date().toISOString());
+  writeFileSync(join(ARCHIVE, 'shortlists', `${day}.json`), JSON.stringify(shortDays[day], null, 1));
+}
+record.shortlists = gradeShortlists(L, shortDays);
+console.log(`shortlist record: ${record.shortlists.likely.settled} likely, ${record.shortlists.long.settled} long shots, ${record.shortlists.treble.settled} trebles settled; ${record.shortlists.pending} pending`);
 
 // ---------- line moves today: DraftKings' first saved price of the day against now (needs the archive) ----------
 const moves = [];
@@ -252,10 +268,6 @@ for (const g of slates[day]) {
 const lift = (b) => b.gainers.reduce((a, x) => a + x.d.pts + x.d.reb + x.d.ast, 0);
 benefits.sort((a, b) => lift(b) - lift(a));
 console.log(`benefits: ${benefits.length} teams with rotation players out, ${benefits.reduce((a, b) => a + b.gainers.length, 0)} gainers`);
-
-// likely picks and long shots from the ladders (record-led: see server/model/shortlist.mjs)
-const shortlists = pickShortlists(short);
-console.log(`shortlists: ${shortlists.likely.length} likely, ${shortlists.long.length} long shots (${short.length} candidates)${shortlists.treble ? `, treble ${shortlists.treble.price.toFixed(2)}` : ''}`);
 
 // ---------- landing (served without loading the season files, so the first visit is quick) ----------
 // game cards: the model's projection for tonight (the same numbers as Who benefits), ranked by projected minutes

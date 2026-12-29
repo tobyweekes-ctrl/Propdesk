@@ -62,3 +62,27 @@ test('lists: one per player, two per game; treble needs three games', () => {
   assert.ok(Math.abs(t.price - 1.5 * 1.6 * 1.6) < 1e-9);
   assert.equal(treble(likely.slice(0, 2)), null);
 });
+
+import { mergeShortlist, gradeShortlists } from '../server/model/shortlist.mjs';
+
+const pick = (o) => ({ kind: 'long', playerId: 'p1', name: 'A', team: 'AAA', opp: 'BBB', home: true, gameId: 'g1', tipoff: '2026-12-29T00:00:00Z', stat: 'reb', k: 10, price: 5, need: 0.2, model: 0.2, chance: 0.19, hits: 8, games: 20, last10: 3, ...o });
+
+test('shortlist archive: saved once at the first price, nothing added after tip-off', () => {
+  let a = mergeShortlist({}, { likely: [], long: [pick()], treble: null }, '2026-12-28T20:00:00Z');
+  a = mergeShortlist(a, { likely: [], long: [pick({ price: 7 })], treble: null }, '2026-12-28T22:00:00Z');
+  assert.equal(a.picks['p1|reb|10'].price, 5);
+  a = mergeShortlist(a, { likely: [], long: [pick({ playerId: 'p2' })], treble: null }, '2026-12-29T01:00:00Z');
+  assert.equal(Object.keys(a.picks).length, 1);
+});
+
+test('shortlist grading: k or more wins, did-not-play is void, treble needs every leg', () => {
+  const logs = { p1: [{ date: '2026-12-28', reb: 11 }], p2: [{ date: '2026-12-28', reb: 3 }], p3: [] };
+  const L = { today: '2026-12-29', playerLogs: (id) => logs[id] || [], teamDates: new Map([['AAA', ['2026-12-28']]]) };
+  const legs = [pick(), pick({ playerId: 'p2', kind: 'likely', k: 4, price: 1.5 }), pick({ playerId: 'p3' })];
+  const days = { '2026-12-28': { picks: Object.fromEntries(legs.map((x) => [x.playerId, x])), treble: { legs: legs.slice(0, 2), price: 7.5, chance: 0.1 } } };
+  const r = gradeShortlists(L, days);
+  assert.deepEqual([r.long.won, r.long.settled, r.likely.won, r.likely.settled], [1, 1, 0, 1]);
+  assert.equal(r.long.roi, 4);
+  assert.equal(r.recent.find((g) => g.playerId === 'p3').result, 'void');
+  assert.equal(r.trebles[0].result, 'loss');
+});

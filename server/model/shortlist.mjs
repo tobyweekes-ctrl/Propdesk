@@ -2,6 +2,7 @@
 // These follow a record-led rule: a pick has to be backed by what the player has actually done this season
 // and lately, not only by the model, and the model must not be clearly against it. (The public record showed
 // the model alone overrates long shots; real hit rates are the steadier guide.) Pure: no Node built-ins.
+import { statValue } from '../stats.mjs';
 
 export const SHORTLIST = {
   // likely: short prices the player clears most nights
@@ -107,4 +108,68 @@ export function treble(likely) {
   }
   if (legs.length < 3) return null;
   return { legs, price: legs.reduce((p, x) => p * x.price, 1), chance: legs.reduce((p, x) => p * x.chance, 1) };
+}
+
+// ---------- track record: every pick these lists showed, saved at its first price and graded from box scores ----------
+
+export const shortKey = (x) => `${x.playerId}|${x.stat}|${x.k}`;
+const KEEP = ['kind', 'playerId', 'name', 'team', 'opp', 'home', 'gameId', 'tipoff', 'stat', 'k', 'price', 'need', 'model', 'chance', 'hits', 'games', 'last10'];
+const keep = (x) => Object.fromEntries(KEEP.map((k) => [k, x[k]]));
+
+/**
+ * Add this build's lists to the day's archive. A pick is saved the first time it is shown, before its tip-off,
+ * and never changes after (later builds can't swap it for a better-looking one). The treble is the first one
+ * shown before its earliest leg tips off.
+ */
+export function mergeShortlist(archive = {}, lists, nowIso) {
+  const out = { picks: { ...(archive.picks || {}) }, treble: archive.treble || null };
+  for (const x of [...(lists?.likely || []), ...(lists?.long || [])]) {
+    const k = shortKey(x);
+    if (!out.picks[k] && (!x.tipoff || nowIso < x.tipoff)) out.picks[k] = { ...keep(x), firstSeen: nowIso };
+  }
+  const t = lists?.treble;
+  if (!out.treble && t && t.legs.every((x) => !x.tipoff || nowIso < x.tipoff)) {
+    out.treble = { legs: t.legs.map(keep), price: t.price, chance: t.chance, firstSeen: nowIso };
+  }
+  return out;
+}
+
+/** Grade saved shortlists. days: { 'YYYY-MM-DD': { picks, treble } }. */
+export function gradeShortlists(L, days) {
+  const graded = [], trebles = [];
+  const grade = (x, date) => {
+    const row = L.playerLogs(x.playerId).find((r) => r.date === date);
+    if (!row) return (L.teamDates.get(x.team) || []).includes(date) ? { ...x, date, result: 'void' } : null;
+    const actual = statValue(row, x.stat);
+    const win = actual >= x.k;
+    return { ...x, date, actual, result: win ? 'win' : 'loss', profit: win ? x.price - 1 : -1 };
+  };
+  let pending = 0;
+  for (const [date, d] of Object.entries(days)) {
+    if (date >= L.today) { pending += Object.keys(d.picks || {}).length; continue; }
+    for (const x of Object.values(d.picks || {})) { const g = grade(x, date); if (g) graded.push(g); }
+    if (d.treble) {
+      const legs = d.treble.legs.map((x) => grade(x, date));
+      if (legs.some((g) => !g)) continue;
+      const result = legs.some((g) => g.result === 'void') ? 'void' : legs.every((g) => g.result === 'win') ? 'win' : 'loss';
+      trebles.push({ date, legs, price: d.treble.price, chance: d.treble.chance, result, profit: result === 'win' ? d.treble.price - 1 : result === 'loss' ? -1 : 0 });
+    }
+  }
+  const summarise = (xs) => {
+    const s = xs.filter((g) => g.result === 'win' || g.result === 'loss');
+    const won = s.filter((g) => g.result === 'win').length;
+    const avg = (f) => (s.length ? s.reduce((a, g) => a + f(g), 0) / s.length : null);
+    return { settled: s.length, won, hitRate: s.length ? won / s.length : null, expected: avg((g) => g.chance), priceSaid: avg((g) => 1 / g.price), roi: avg((g) => g.profit) };
+  };
+  graded.sort((a, b) => b.date.localeCompare(a.date) || a.kind.localeCompare(b.kind));
+  trebles.sort((a, b) => b.date.localeCompare(a.date));
+  return {
+    likely: summarise(graded.filter((g) => g.kind === 'likely')),
+    long: summarise(graded.filter((g) => g.kind === 'long')),
+    treble: summarise(trebles),
+    nights: new Set(graded.map((g) => g.date)).size,
+    pending,
+    recent: graded.slice(0, 80),
+    trebles: trebles.slice(0, 20),
+  };
 }
