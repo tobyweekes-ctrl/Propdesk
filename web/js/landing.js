@@ -14,6 +14,7 @@ export async function renderLanding(view) {
   const best = games.best || [];
   const fair = games.fair || [];
   const moves = games.moves || [];
+  const sl = games.shortlists || { likely: [], long: [], treble: null };
   const hm = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   // one row per player (one piece of news moves several of his markets): the biggest move, the rest listed
   const moveGroups = [...moves.reduce((g, m) => g.set(m.playerId, [...(g.get(m.playerId) || []), m]), new Map()).values()];
@@ -25,6 +26,21 @@ export async function renderLanding(view) {
     return `<tr><td class="l f-who"><a href="#/p/${esc(m.playerId)}/${esc(m.stat)}"><b>${esc(m.name)}</b></a> <span class="dim">${m.team} ${m.home ? 'v' : '@'} ${m.opp}</span></td>
       <td class="l f-pick"><span class="${m.dir === 'up' ? 'pos' : 'neg'}">${m.dir === 'up' ? '▲' : '▼'}</span> ${esc(st)} ${lineTxt}</td><td class="l f-look">If your bookie is still on ${fmt(m.from.line)}: <b>${look}</b>${rest.length ? `<br><span class="dim">Also moved: ${rest.map((x) => `${esc(state.stats[x.stat]?.short || x.stat)} ${x.from.line === x.to.line ? `${fmt(x.from.line)} (${x.dir === 'up' ? 'over' : 'under'} shortened)` : `${fmt(x.from.line)} → ${fmt(x.to.line)}`}`).join(', ')}</span>` : ''}</td></tr>`;
   };
+  // likely picks and long shots (server/model/shortlist.mjs): one line to read, the data underneath
+  const stName = (x) => state.stats[x.stat]?.short || x.stat;
+  const slRow = (x) => `<div class="sl-row">
+    <div class="sl-head"><a href="#/p/${esc(x.playerId)}/${esc(x.stat)}"><b>${esc(x.name)}</b></a> <span class="sl-pick">${x.k}+ ${esc(stName(x))}</span>
+      <span class="sl-price">${odds(x.price)}</span><span class="dim sl-game">${x.team} ${x.home ? 'v' : '@'} ${x.opp} · ${tipLabel(x.tipoff)}</span></div>
+    <p class="sl-why">Done it <b>${x.hits} of ${x.games}</b> this season (${pct(x.season, 0)}), ${x.last10} of his last 10. ${odds(x.price)} needs ${pct(x.need, 0)}; model ${pct(x.model, 0)}, our chance ${pct(x.chance, 0)}.</p>
+    <p class="sl-data dim">Last 5: ${x.recent.join(', ')}${x.why.length ? ` · ${x.why.map(esc).join(' · ')}` : ''}</p>
+    ${x.warn.length ? `<p class="sl-warn warn">${x.warn.map(esc).join('; ')}</p>` : ''}
+  </div>`;
+  const tr = sl.treble;
+  const trebleCard = () => tr ? `<section class="card">
+      <div class="card-head"><h3>Treble of the night</h3><span class="hint" style="margin:0">${odds(tr.price)} at DraftKings</span></div>
+      <p class="sl-lead">${tr.legs.map((x) => `<b>${esc(x.name)} ${x.k}+ ${esc(stName(x))}</b>`).join(' + ')}</p>
+      <p class="hint">The top three likely picks from three different games, so they don't win or lose together. Our chance all three land: <b>${pct(tr.chance, 0)}</b> (${oneIn(tr.chance)}); ${odds(tr.price)} needs ${pct(1 / tr.price, 0)}. Place it as a treble, not a bet builder.</p>
+    </section>` : '';
   const benefits = games.benefits || [];
   const gain = (v, label) => (v >= 0.5 ? `<span class="pos">+${fmt(v)}</span> ${label}` : '');
   const benefitCard = (b, i) => `<section class="bf ${i >= 4 ? 'extra' : ''}">
@@ -81,6 +97,17 @@ export async function renderLanding(view) {
         <td class="l f-pick">${label(b)}${b.side === 'over' ? ` <span class="dim">(${Math.floor(b.line) + 1}+)</span>` : ''}</td><td class="f-ch">${pct(b.pWin, 0)}</td><td class="pos f-bet">${odds(1.03 / b.pWin, 'up')}+</td><td class="dim f-dk">${odds(b.side === 'over' ? b.over : b.under)}</td></tr>`).join('')}</table></div>
       <p class="hint">Chance = ours: a quarter the model, the rest DraftKings' price with its margin removed, because the books' prices have been the better guide in our record. "Bet at" is the price that gives a 3% expected return at that chance: if Sky or bet365 pays that or more, it's value. Overs show the "X+" version Sky sells. Picks from one game tend to win or lose together.</p>
     </section>` : ''}
+    ${sl.long.length ? `<section class="card">
+      <div class="card-head"><h3>Long shots of the day</h3><span class="hint" style="margin:0">his record beats the price</span></div>
+      <div class="sl-list">${sl.long.map(slRow).join('')}</div>
+      <p class="hint">Bigger prices (about 5/2 to 10/1) where the player has done it at least 30% more often this season than the price implies, at least twice in his last 10, and the model isn't against it. They still lose most nights: small stakes. Players listed as game-time decisions, and anyone projected for well under his usual minutes, are left out.</p>
+    </section>` : ''}
+    ${sl.likely.length ? `<section class="card">
+      <div class="card-head"><h3>Likely picks tonight</h3><span class="hint" style="margin:0">short prices he usually clears</span></div>
+      <div class="sl-list">${sl.likely.map(slRow).join('')}</div>
+      <p class="hint">"X+" lines (the kind Sky sells) at about 3/10 to 3/4 that he has cleared in at least 60% of games this season and 7 of his last 10, where the model agrees with the price. Likely isn't value: these are roughly fair prices, so look for a bookie paying a little more.</p>
+    </section>` : ''}
+    ${trebleCard()}
     ${moves.length ? `<section class="card">
       <div class="card-head"><h3>Line moves today</h3><span class="hint" style="margin:0">since ${hm(moves[0].since)}</span></div>
       <div class="scroll"><table class="moves">${moveGroups.map(moveRow).join('')}</table></div>

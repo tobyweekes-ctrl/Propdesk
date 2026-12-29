@@ -9,13 +9,14 @@
 import { mkdirSync, rmSync, readFileSync, writeFileSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { ROOT, config } from '../server/env.mjs';
-import { loadSeason, getSlate, getInjuries, eventProps, today, getLeague, linesFor, injuryFor, averages } from '../server/data/store.mjs';
+import { loadSeason, getSlate, getInjuries, eventProps, today, getLeague, linesFor, ladderFor, injuryFor, averages } from '../server/data/store.mjs';
 import { analyse, DEFAULTS } from '../server/model/index.mjs';
 import { absenceImpact, teamCards, inRotation } from '../server/model/impact.mjs';
 import { lineMoves } from '../server/data/moves.mjs';
+import { shortlistFor, pickShortlists } from '../server/model/shortlist.mjs';
 import { mergePicks, gradeRecord } from '../server/model/record.mjs';
 import { quota } from '../server/providers/oddsApi.mjs';
-import { STATS } from '../server/stats.mjs';
+import { STATS, statValue } from '../server/stats.mjs';
 import { seasonOf, prevSeason, addDays } from '../server/util.mjs';
 
 const DIST = join(ROOT, 'dist');
@@ -103,21 +104,30 @@ writeFileSync(join(DIST, 'data', 'odds.json'), JSON.stringify(odds));
 const L = await getLeague();
 const OUT = /^(out|suspended)/i;
 const picks = [];
+const short = []; // ladder candidates for likely picks and long shots (server/model/shortlist.mjs)
 const pool = []; // every priced line with the model's lean (generated slips)
 for (const g of slates[day]) {
   const o = odds.games[g.gameId];
   if (!o) continue;
   const byPlayer = new Map();
-  for (const r of o.rows) if (r.kind === 'ou' && r.playerId) byPlayer.set(r.playerId, true);
+  for (const r of o.rows) if (r.playerId) byPlayer.set(r.playerId, true); // ladder-only players too (shortlists)
   for (const id of byPlayer.keys()) {
     const p = L.players.get(id);
     if (!p || (p.team !== g.home && p.team !== g.away) || OUT.test(injuryFor(injuries, p)?.status || '')) continue;
     const game = { date: day, gameId: g.gameId, team: p.team, opp: p.team === g.home ? g.away : g.home, home: p.team === g.home, tipoff: g.tipoff };
+    const cur = L.playerLogs(id).filter((r) => r.season === L.current && r.date < day);
+    // a game-time decision is no base for a shortlist pick: he may not play, or play limited minutes
+    const doubt = /^(doubtful|day|questionable|game)/i.test(injuryFor(injuries, p)?.status || '');
     for (const stat of Object.keys(STATS)) {
       const lines = linesFor(o.rows, p, stat).map((l) => ({ ...l, id: `dk:${l.line}`, source: 'DraftKings' }));
-      if (!lines.length) continue;
+      const ladder = ladderFor(o.rows, p, stat);
+      if (!lines.length && !ladder.length) continue;
       const a = analyse({ L, playerId: id, game, stat, lines, opts: { injuries } });
       if (a.error) continue;
+      if (!doubt) for (const c of shortlistFor({ ladder, values: cur.map((r) => statValue(r, stat)), mins: cur.map((r) => r.min), a, modelWeight: DEFAULTS.modelWeight })) {
+        short.push({ ...c, gameId: g.gameId, tipoff: g.tipoff, playerId: id, name: p.name, team: p.team, opp: game.opp, home: game.home, stat });
+      }
+      if (!lines.length) continue;
       const h = a.headline;
       if (!h || h.stale) continue;
       const side = h.side;
@@ -243,11 +253,15 @@ const lift = (b) => b.gainers.reduce((a, x) => a + x.d.pts + x.d.reb + x.d.ast, 
 benefits.sort((a, b) => lift(b) - lift(a));
 console.log(`benefits: ${benefits.length} teams with rotation players out, ${benefits.reduce((a, b) => a + b.gainers.length, 0)} gainers`);
 
+// likely picks and long shots from the ladders (record-led: see server/model/shortlist.mjs)
+const shortlists = pickShortlists(short);
+console.log(`shortlists: ${shortlists.likely.length} likely, ${shortlists.long.length} long shots (${short.length} candidates)${shortlists.treble ? `, treble ${shortlists.treble.price.toFixed(2)}` : ''}`);
+
 // ---------- landing (served without loading the season files, so the first visit is quick) ----------
 // game cards: the model's projection for tonight (the same numbers as Who benefits), ranked by projected minutes
 const cardsFor = (g, team) => teamCards(L, { date: day, gameId: g.gameId, team, opp: team === g.home ? g.away : g.home, home: team === g.home, tipoff: g.tipoff }, injuries, DEFAULTS);
 writeFileSync(join(DIST, 'data', 'landing.json'), JSON.stringify({
-  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, fair: fairList, moves: moves.slice(0, 12), benefits,
+  date: day, games: slates[day].map((g) => ({ ...g, awayPlayers: cardsFor(g, g.away), homePlayers: cardsFor(g, g.home) })), best, fair: fairList, moves: moves.slice(0, 12), benefits, shortlists,
   // the track record of recommended picks (the rule this list uses), for the line next to its title
   bestRecord: { ...record.recommended, nights: record.nights },
   // compact pool for generated slips, rounded to keep the file small

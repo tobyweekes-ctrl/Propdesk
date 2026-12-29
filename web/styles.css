@@ -142,6 +142,17 @@ td.why { text-align: left; white-space: normal; color: var(--dim); font: 12px va
 .proj-note { margin: 0; padding: 8px 14px 10px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--faint); }
 .best-rec { margin: 0; text-decoration: none; }
 .fair-lead { margin: 0 0 8px; font: 13px var(--sans); }
+/* likely picks, long shots: a headline per pick with its data underneath */
+.sl-list { display: grid; gap: 0; }
+.sl-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.sl-row:last-child { border-bottom: 0; }
+.sl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 14px var(--sans); }
+.sl-pick { font-weight: 600; }
+.sl-price { font: 600 14px var(--mono); color: var(--pos); }
+.sl-game { font-size: 12px; margin-left: auto; }
+.sl-why, .sl-data, .sl-warn { margin: 3px 0 0; font: 12.5px/1.45 var(--sans); }
+.sl-lead { margin: 0 0 6px; font: 14px/1.5 var(--sans); }
+
 table.fairp a, table.moves a { text-decoration: none; }
 table.moves td { font: 13px var(--sans); }
 .best-rec:hover { text-decoration: underline; }

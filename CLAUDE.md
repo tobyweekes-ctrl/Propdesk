@@ -35,7 +35,7 @@ the Record page) and `odds/<date>.jsonl`. Never rewrite it.
   distribution, edges against no-vig prices. The chance used for value blends the model with the market
   (`modelWeight` 0.25; the public record showed the books' prices were the better guide), so with DraftKings as
   the only book, value mostly means another bookie paying more than the fair price. All weights are in `config.mjs`, each with the backtest
-  evidence for it. Context notes: `notes.mjs`. Slip analysis: `slip.mjs`. Track record: `record.mjs`.
+  evidence for it. Context notes: `notes.mjs`. Slip analysis: `slip.mjs`. Home page likely picks, long shots and treble: `shortlist.mjs` (record-led: season and last-10 hit rates must back the price, the model must not be against it). Track record: `record.mjs`.
 - Frontend: vanilla JS (`web/js/`), hand-drawn SVG chart, no build step. Design tokens are at the top of
   `web/styles.css`.
 
