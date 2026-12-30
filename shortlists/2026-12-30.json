@@ -119,6 +119,26 @@
    "games": 28,
    "last10": 4,
    "firstSeen": "2026-12-30T20:15:13.694Z"
+  },
+  "4709138|pts|15": {
+   "kind": "likely",
+   "playerId": "4709138",
+   "name": "Brandin Podziemski",
+   "team": "GSW",
+   "opp": "HOU",
+   "home": true,
+   "gameId": "401910225",
+   "tipoff": "2026-12-31T03:00Z",
+   "stat": "pts",
+   "k": 15,
+   "price": 1.5,
+   "need": 0.6666666666666666,
+   "model": 0.7704399999999997,
+   "chance": 0.6688004761904761,
+   "hits": 22,
+   "games": 31,
+   "last10": 7,
+   "firstSeen": "2026-12-30T21:39:41.172Z"
   }
  },
  "treble": {
