@@ -219,6 +219,26 @@
    "games": 30,
    "last10": 3,
    "firstSeen": "2026-12-31T21:31:02.944Z"
+  },
+  "3945274|pa|50": {
+   "kind": "long",
+   "playerId": "3945274",
+   "name": "Luka Doncic",
+   "team": "LAL",
+   "opp": "NOP",
+   "home": false,
+   "gameId": "401910232",
+   "tipoff": "2027-01-01T01:00Z",
+   "stat": "pa",
+   "k": 50,
+   "price": 4,
+   "need": 0.25,
+   "model": 0.2515200000000001,
+   "chance": 0.24145142857142857,
+   "hits": 9,
+   "games": 26,
+   "last10": 3,
+   "firstSeen": "2026-12-31T22:01:00.272Z"
   }
  },
  "treble": {
