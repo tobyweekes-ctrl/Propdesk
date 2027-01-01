@@ -112,9 +112,9 @@ export function treble(likely) {
 
 // ---------- track record: every pick these lists showed, saved at its first price and graded from box scores ----------
 
-export const shortKey = (x) => `${x.playerId}|${x.stat}|${x.k}`;
-const KEEP = ['kind', 'playerId', 'name', 'team', 'opp', 'home', 'gameId', 'tipoff', 'stat', 'k', 'price', 'need', 'model', 'chance', 'hits', 'games', 'last10'];
-const keep = (x) => Object.fromEntries(KEEP.map((k) => [k, x[k]]));
+export const shortKey = (x) => (x.kind === 'moon' ? `${x.playerId}|moon|${x.legs.map((l) => `${l.stat}${l.k}`).join('+')}` : `${x.playerId}|${x.stat}|${x.k}`);
+const KEEP = ['kind', 'playerId', 'name', 'team', 'opp', 'home', 'gameId', 'tipoff', 'stat', 'k', 'price', 'need', 'model', 'chance', 'hits', 'games', 'last10', 'legs', 'fair', 'both', 'sample'];
+const keep = (x) => Object.fromEntries(KEEP.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));
 
 /**
  * Add this build's lists to the day's archive. A pick is saved the first time it is shown, before its tip-off,
@@ -123,7 +123,7 @@ const keep = (x) => Object.fromEntries(KEEP.map((k) => [k, x[k]]));
  */
 export function mergeShortlist(archive = {}, lists, nowIso) {
   const out = { picks: { ...(archive.picks || {}) }, treble: archive.treble || null };
-  for (const x of [...(lists?.likely || []), ...(lists?.long || [])]) {
+  for (const x of [...(lists?.likely || []), ...(lists?.long || []), ...(lists?.moon || [])]) {
     const k = shortKey(x);
     if (!out.picks[k] && (!x.tipoff || nowIso < x.tipoff)) out.picks[k] = { ...keep(x), firstSeen: nowIso };
   }
@@ -140,6 +140,12 @@ export function gradeShortlists(L, days) {
   const grade = (x, date) => {
     const row = L.playerLogs(x.playerId).find((r) => r.date === date);
     if (!row) return (L.teamDates.get(x.team) || []).includes(date) ? { ...x, date, result: 'void' } : null;
+    if (x.kind === 'moon') {
+      const actual = x.legs.map((l) => statValue(row, l.stat));
+      const win = x.legs.every((l, i) => actual[i] >= l.k);
+      // no bookie price saved: profit at our fair price, so a fair estimate breaks even over time
+      return { ...x, date, actual, result: win ? 'win' : 'loss', profit: win ? x.fair - 1 : -1 };
+    }
     const actual = statValue(row, x.stat);
     const win = actual >= x.k;
     return { ...x, date, actual, result: win ? 'win' : 'loss', profit: win ? x.price - 1 : -1 };
@@ -159,17 +165,88 @@ export function gradeShortlists(L, days) {
     const s = xs.filter((g) => g.result === 'win' || g.result === 'loss');
     const won = s.filter((g) => g.result === 'win').length;
     const avg = (f) => (s.length ? s.reduce((a, g) => a + f(g), 0) / s.length : null);
-    return { settled: s.length, won, hitRate: s.length ? won / s.length : null, expected: avg((g) => g.chance), priceSaid: avg((g) => 1 / g.price), roi: avg((g) => g.profit) };
+    return { settled: s.length, won, hitRate: s.length ? won / s.length : null, expected: avg((g) => g.chance), priceSaid: avg((g) => 1 / (g.price ?? g.fair)), roi: avg((g) => g.profit) };
   };
   graded.sort((a, b) => b.date.localeCompare(a.date) || a.kind.localeCompare(b.kind));
   trebles.sort((a, b) => b.date.localeCompare(a.date));
   return {
     likely: summarise(graded.filter((g) => g.kind === 'likely')),
     long: summarise(graded.filter((g) => g.kind === 'long')),
+    moon: summarise(graded.filter((g) => g.kind === 'moon')),
     treble: summarise(trebles),
     nights: new Set(graded.map((g) => g.date)).size,
     pending,
     recent: graded.slice(0, 80),
     trebles: trebles.slice(0, 20),
   };
+}
+
+// ---------- moonshots: two big numbers from one player in one bet builder (e.g. 25+ points and 8+ assists) ----------
+// No bookie prices these combinations for us, so the list gives our fair price: worth backing only where a bet
+// builder pays more. Record-led like the long shots: he must have done both in the same game at least twice
+// lately, about as often as our chance says or more, and be on his usual minutes tonight.
+
+export const MOON = {
+  grid: { pts: [15, 20, 25, 30, 35, 40], reb: [6, 8, 10, 12, 15], ast: [4, 6, 8, 10, 12], fg3m: [2, 3, 4, 5, 6] },
+  pairs: [['pts', 'ast'], ['pts', 'reb'], ['pts', 'fg3m'], ['reb', 'ast']],
+  sample: 40, // his last 40 games, this season and last
+  minSample: 20,
+  minBoth: 2, // done both in the same game at least twice in the sample
+  // ...and at least once this season, in his last 20 games (an old role, last season's, is no guide)
+  recent: 20,
+  minLeg: 0.06, // each number on its own at least 6% tonight: far below that, the model knows of a changed role
+  minChance: 0.01, maxChance: 0.1, // 10/1 to about 100/1
+  minUsual: 24, // usual minutes (last 10)
+  minRatio: 0.85, // tonight's projected minutes against his usual
+  shrink: 20, // games of weight pulling his own "together" factor toward 1 (independent)
+  cushion: 1.1, // "bet at" asks 10% over our fair price: builders carry a big margin, and our chance is an estimate
+};
+
+/**
+ * The best combination per stat pair for one player, or none.
+ * pmfs: { stat: pmf } from tonight's projections; logs: his games, oldest first (before tonight);
+ * minutes: { proj, usual }.
+ */
+export function moonshotsFor({ pmfs, logs, minutes, cfg = MOON }) {
+  const rows = logs.slice(-cfg.sample);
+  if (rows.length < cfg.minSample || minutes.usual < cfg.minUsual || minutes.proj < minutes.usual * cfg.minRatio) return [];
+  const n = rows.length;
+  const out = [];
+  for (const [s1, s2] of cfg.pairs) {
+    if (!pmfs[s1] || !pmfs[s2]) continue;
+    let best = null;
+    for (const k1 of cfg.grid[s1]) for (const k2 of cfg.grid[s2]) {
+      const a = rows.filter((r) => statValue(r, s1) >= k1), b = rows.filter((r) => statValue(r, s2) >= k2);
+      const both = a.filter((r) => statValue(r, s2) >= k2);
+      if (both.length < cfg.minBoth) continue;
+      // how much more often the two come together than if they were unrelated, pulled toward 1 on small samples
+      const raw = (both.length / n) / ((a.length / n) * (b.length / n));
+      const together = Math.min(4, Math.max(0.5, 1 + (raw - 1) * (n / (n + cfg.shrink))));
+      const season = rows[n - 1].season;
+      if (!both.some((r) => rows.indexOf(r) >= n - cfg.recent && (season == null || r.season === season))) continue;
+      const p1 = at(pmfs[s1], k1), p2 = at(pmfs[s2], k2);
+      if (p1 < cfg.minLeg || p2 < cfg.minLeg) continue;
+      const chance = Math.min(p1, p2, p1 * p2 * together);
+      if (chance < cfg.minChance || chance > cfg.maxChance || both.length / n < chance) continue;
+      const score = (both.length / n) / chance + Math.log(1 / chance) / 10; // his record over our chance, bigger prices a little ahead
+      if (!best || score > best.score) {
+        const last = [...rows].reverse().find((r) => statValue(r, s1) >= k1 && statValue(r, s2) >= k2);
+        best = { kind: 'moon', legs: [{ stat: s1, k: k1, p: p1 }, { stat: s2, k: k2, p: p2 }], chance, fair: 1 / chance, betAt: cfg.cushion / chance, both: both.length, sample: n, together, lastDate: last?.date || null, score };
+      }
+    }
+    if (best) out.push(best);
+  }
+  return out;
+}
+
+/** One moonshot per player (his best), at most perGame per game, best record over chance first. */
+export function pickMoonshots(rows, { n = 6, perGame = 2 } = {}) {
+  const seen = new Set(), games = new Map(), out = [];
+  for (const x of [...rows].sort((a, b) => b.score - a.score)) {
+    if (seen.has(x.playerId) || (games.get(x.gameId) || 0) >= perGame) continue;
+    seen.add(x.playerId); games.set(x.gameId, (games.get(x.gameId) || 0) + 1);
+    out.push(x);
+    if (out.length >= n) break;
+  }
+  return out;
 }

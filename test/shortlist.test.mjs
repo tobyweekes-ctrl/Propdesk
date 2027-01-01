@@ -86,3 +86,29 @@ test('shortlist grading: k or more wins, did-not-play is void, treble needs ever
   assert.equal(r.recent.find((g) => g.playerId === 'p3').result, 'void');
   assert.equal(r.trebles[0].result, 'loss');
 });
+
+import { moonshotsFor, pickMoonshots } from '../server/model/shortlist.mjs';
+
+test('moonshots: a combination he has done lately, priced from tonight and how often the two come together', () => {
+  // 40 games: 30 ordinary (10 pts, 3 ast), 10 big (26 pts, 9 ast), the big ones spread through, some this season
+  const logs = Array.from({ length: 40 }, (_, i) => (i % 4 === 0 ? { pts: 26, ast: 9, season: i >= 20 ? 'B' : 'A' } : { pts: 10, ast: 3, season: i >= 20 ? 'B' : 'A' }));
+  const pmf = (k0) => Array.from({ length: 50 }, (_, v) => (v >= k0 ? 0.004 : 0.02)); // rough: a thin tail above k0
+  const pmfs = { pts: pmf(20), ast: pmf(6) };
+  const out = moonshotsFor({ pmfs, logs, minutes: { proj: 32, usual: 32 } });
+  assert.equal(out.length, 1);
+  const m = out[0];
+  assert.equal(m.kind, 'moon');
+  assert.equal(m.both, 10);
+  assert.ok(m.together > 1, 'big scoring and assist nights come together');
+  assert.ok(m.chance >= 0.01 && m.chance <= 0.1);
+  assert.ok(Math.abs(m.fair - 1 / m.chance) < 1e-9 && m.betAt > m.fair);
+});
+
+test('moonshots: none without his usual minutes or without a hit this season', () => {
+  const logs = Array.from({ length: 40 }, (_, i) => (i % 4 === 0 && i < 20 ? { pts: 26, ast: 9, season: i >= 20 ? 'B' : 'A' } : { pts: 10, ast: 3, season: i >= 20 ? 'B' : 'A' }));
+  const pmf = (k0) => Array.from({ length: 50 }, (_, v) => (v >= k0 ? 0.004 : 0.02));
+  assert.equal(moonshotsFor({ pmfs: { pts: pmf(20), ast: pmf(6) }, logs, minutes: { proj: 32, usual: 32 } }).length, 0);
+  assert.equal(moonshotsFor({ pmfs: { pts: pmf(20), ast: pmf(6) }, logs, minutes: { proj: 20, usual: 32 } }).length, 0);
+  const rows = [{ playerId: 'a', gameId: 'g', score: 2 }, { playerId: 'a', gameId: 'g', score: 3 }, { playerId: 'b', gameId: 'g', score: 1 }, { playerId: 'c', gameId: 'g', score: 1 }];
+  assert.deepEqual(pickMoonshots(rows).map((x) => x.score), [3, 1]);
+});

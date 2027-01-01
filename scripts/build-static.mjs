@@ -13,7 +13,7 @@ import { loadSeason, getSlate, getInjuries, eventProps, today, getLeague, linesF
 import { analyse, DEFAULTS } from '../server/model/index.mjs';
 import { absenceImpact, teamCards, inRotation } from '../server/model/impact.mjs';
 import { lineMoves } from '../server/data/moves.mjs';
-import { shortlistFor, pickShortlists, mergeShortlist, gradeShortlists } from '../server/model/shortlist.mjs';
+import { shortlistFor, pickShortlists, mergeShortlist, gradeShortlists, moonshotsFor, pickMoonshots } from '../server/model/shortlist.mjs';
 import { mergePicks, gradeRecord } from '../server/model/record.mjs';
 import { quota } from '../server/providers/oddsApi.mjs';
 import { STATS, statValue } from '../server/stats.mjs';
@@ -104,6 +104,7 @@ writeFileSync(join(DIST, 'data', 'odds.json'), JSON.stringify(odds));
 const L = await getLeague();
 const OUT = /^(out|suspended)/i;
 const picks = [];
+const moonRows = []; // same-player two-stat bet builders (moonshots)
 const short = []; // ladder candidates for likely picks and long shots (server/model/shortlist.mjs)
 const pool = []; // every priced line with the model's lean (generated slips)
 for (const g of slates[day]) {
@@ -118,12 +119,15 @@ for (const g of slates[day]) {
     const cur = L.playerLogs(id).filter((r) => r.season === L.current && r.date < day);
     // a game-time decision is no base for a shortlist pick: he may not play, or play limited minutes
     const doubt = /^(doubtful|day|questionable|game)/i.test(injuryFor(injuries, p)?.status || '');
+    const pmfs = {};
+    let projMin = null;
     for (const stat of Object.keys(STATS)) {
       const lines = linesFor(o.rows, p, stat).map((l) => ({ ...l, id: `dk:${l.line}`, source: 'DraftKings' }));
       const ladder = ladderFor(o.rows, p, stat);
       if (!lines.length && !ladder.length) continue;
       const a = analyse({ L, playerId: id, game, stat, lines, opts: { injuries } });
       if (a.error) continue;
+      if (['pts', 'reb', 'ast', 'fg3m'].includes(stat)) { pmfs[stat] = a.projection.pmf; projMin = a.projection.minutes.proj; }
       if (!doubt) for (const c of shortlistFor({ ladder, values: cur.map((r) => statValue(r, stat)), mins: cur.map((r) => r.min), a, modelWeight: DEFAULTS.modelWeight })) {
         short.push({ ...c, gameId: g.gameId, tipoff: g.tipoff, playerId: id, name: p.name, team: p.team, opp: game.opp, home: game.home, stat });
       }
@@ -150,6 +154,14 @@ for (const g of slates[day]) {
         edge: h.leanEdge, ev: tracked ? h.ev[tracked] : null, minutes: a.projection.minutes.proj, projection: a.projection.mean,
       });
     }
+    if (!doubt && projMin != null) {
+      const past = L.playerLogs(id).filter((r) => r.date < day);
+      const last10 = cur.slice(-10);
+      const usual = last10.length ? last10.reduce((s, r) => s + r.min, 0) / last10.length : 0;
+      for (const m of moonshotsFor({ pmfs, logs: past, minutes: { proj: projMin, usual } })) {
+        moonRows.push({ ...m, gameId: g.gameId, tipoff: g.tipoff, playerId: id, name: p.name, team: p.team, opp: game.opp, home: game.home });
+      }
+    }
   }
 }
 // best value: medium confidence or better (near coin-flip picks at evens turn a small model error into a loss),
@@ -174,8 +186,8 @@ const fairList = picks.filter((x) => x.tracked && x.pWin >= 0.5 && x.ev != null)
 console.log(`picks: ${picks.filter((x) => x.tracked === 'pick').length} published, ${picks.filter((x) => x.tracked === 'lean').length} leans tracked (${picks.length} lines priced), ${picks.filter((x) => x.verdict === 'CHECK').length} flagged CHECK`);
 
 // likely picks and long shots from the ladders (record-led: see server/model/shortlist.mjs)
-const shortlists = pickShortlists(short);
-console.log(`shortlists: ${shortlists.likely.length} likely, ${shortlists.long.length} long shots (${short.length} candidates)${shortlists.treble ? `, treble ${shortlists.treble.price.toFixed(2)}` : ''}`);
+const shortlists = { ...pickShortlists(short), moon: pickMoonshots(moonRows) };
+console.log(`shortlists: ${shortlists.likely.length} likely, ${shortlists.long.length} long shots (${short.length} candidates), ${shortlists.moon.length} moonshots (${moonRows.length})${shortlists.treble ? `, treble ${shortlists.treble.price.toFixed(2)}` : ''}`);
 
 // ---------- archive + public record ----------
 // ARCHIVE_DIR is the checked-out "data" branch in CI; each day's picks keep their first price and closing price

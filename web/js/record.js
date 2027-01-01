@@ -41,21 +41,21 @@ const signedPct = (x, d = 1) => (x == null ? '–' : `<span class="${x > 0 ? 'po
 
 // the home page's likely picks, long shots and treble, graded on their own (X+ lines: he needs k or more)
 function shortCard(s) {
-  if (!s || (!s.likely.settled && !s.long.settled && !s.treble.settled && !s.pending)) return '';
+  if (!s || (!s.likely.settled && !s.long.settled && !s.treble.settled && !s.moon?.settled && !s.pending)) return '';
   const row = (name, x) => (x.settled ? `<tr><td class="l">${name}</td><td>${x.won}–${x.settled - x.won}</td><td>${pct(x.hitRate, 0)}</td><td class="dim">${pct(x.expected, 0)}</td><td class="dim">${pct(x.priceSaid, 0)}</td>${roiCell(x)}</tr>` : '');
   const res = (g) => (g.result === 'void' ? '<span class="chip fair" title="Did not play: stake returned">VOID</span>' : `<span class="chip ${g.result === 'win' ? 'value' : 'avoid'}">${g.result}</span>`);
-  const kind = { likely: 'Likely', long: 'Long shot' };
-  const pick = (g) => `<b>${esc(g.name)}</b> <span class="dim">${g.k}+ ${state.stats[g.stat]?.short || g.stat}</span>`;
-  const any = s.likely.settled || s.long.settled || s.treble.settled;
+  const kind = { likely: 'Likely', long: 'Long shot', moon: 'Moonshot' };
+  const pick = (g) => `<b>${esc(g.name)}</b> <span class="dim">${g.legs ? g.legs.map((l) => `${l.k}+ ${state.stats[l.stat]?.short || l.stat}`).join(' & ') : `${g.k}+ ${state.stats[g.stat]?.short || g.stat}`}</span>`;
+  const any = s.likely.settled || s.long.settled || s.treble.settled || s.moon?.settled;
   return `<section class="card"><div class="card-head"><h3>Long shots, likely picks and trebles</h3>${s.pending ? `<span class="hint" style="margin:0">${s.pending} tracked tonight</span>` : ''}</div>
     ${any ? `<div class="scroll"><table class="split"><tr><th class="l">List</th><th>Record</th><th>Hit rate</th><th>We said</th><th>Price said</th><th>ROI</th></tr>
-      ${row('Long shots', s.long)}${row('Likely', s.likely)}${row('Trebles', s.treble)}</table></div>
+      ${row('Long shots', s.long)}${s.moon ? row('Moonshots', s.moon) : ''}${row('Likely', s.likely)}${row('Trebles', s.treble)}</table></div>
     <div class="scroll"><table class="recent"><tr><th>Date</th><th>List</th><th class="l">Pick</th><th>Price</th><th>Result</th></tr>
       ${[...s.trebles.slice(0, 5).map((t) => ({ date: t.date, html: `<td>Treble</td><td class="l">${t.legs.map((g) => `${pick(g)} ${g.actual != null ? `<span class="dim">(${fmt(g.actual, 0)})</span>` : ''}`).join(' + ')}</td><td>${odds(t.price)}</td><td>${res(t)}</td>` })),
-        ...s.recent.slice(0, 40).map((g) => ({ date: g.date, html: `<td>${kind[g.kind]}</td><td class="l">${pick(g)}</td><td>${odds(g.price)}</td><td>${res(g)}${g.actual != null ? ` <span class="dim">${fmt(g.actual, 0)}</span>` : ''}</td>` }))]
+        ...s.recent.slice(0, 40).map((g) => ({ date: g.date, html: `<td>${kind[g.kind]}</td><td class="l">${pick(g)}</td><td>${odds(g.price ?? g.fair, 'up')}</td><td>${res(g)}${g.actual != null ? ` <span class="dim">${[].concat(g.actual).map((v) => fmt(v, 0)).join(' & ')}</span>` : ''}</td>` }))]
         .sort((a, b) => b.date.localeCompare(a.date)).map((x) => `<tr><td>${x.date.slice(5)}</td>${x.html}</tr>`).join('')}</table></div>`
     : '<p class="empty" style="padding:8px 0">Tracking started: results appear the morning after the games.</p>'}
-    <p class="hint">Every pick the home page's lists showed, saved at the DraftKings price when it first appeared and never changed. "We said" is our chance when saved; "Price said" is the chance the price implied. Long shots should win less often than likely picks, but pay more: ROI is the fair comparison. A void (didn't play) returns the stake.</p></section>`;
+    <p class="hint">Every pick the home page's lists showed, saved at the DraftKings price when it first appeared and never changed. "We said" is our chance when saved; "Price said" is the chance the price implied. Long shots should win less often than likely picks, but pay more: ROI is the fair comparison. Moonshots have no bookie price saved, so they are shown and scored at our fair price: if our chances are right, their ROI sits near zero. A void (didn't play) returns the stake.</p></section>`;
 }
 
 export async function renderRecord(view) {

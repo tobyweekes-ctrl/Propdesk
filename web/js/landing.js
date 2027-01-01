@@ -14,7 +14,7 @@ export async function renderLanding(view) {
   const best = games.best || [];
   const fair = games.fair || [];
   const moves = games.moves || [];
-  const sl = games.shortlists || { likely: [], long: [], treble: null };
+  const sl = { likely: [], long: [], moon: [], treble: null, ...(games.shortlists || {}) };
   const hm = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   // one row per player (one piece of news moves several of his markets): the biggest move, the rest listed
   const moveGroups = [...moves.reduce((g, m) => g.set(m.playerId, [...(g.get(m.playerId) || []), m]), new Map()).values()];
@@ -34,6 +34,13 @@ export async function renderLanding(view) {
     <p class="sl-why">Done it <b>${x.hits} of ${x.games}</b> this season (${pct(x.season, 0)}), ${x.last10} of his last 10. ${odds(x.price)} needs ${pct(x.need, 0)}; model ${pct(x.model, 0)}, our chance ${pct(x.chance, 0)}.</p>
     <p class="sl-data dim">Last 5: ${x.recent.join(', ')}${x.why.length ? ` · ${x.why.map(esc).join(' · ')}` : ''}</p>
     ${x.warn.length ? `<p class="sl-warn warn">${x.warn.map(esc).join('; ')}</p>` : ''}
+  </div>`;
+  // moonshots: two big numbers from one player in one bet builder; no bookie prices it for us, so a fair price
+  const moonRow = (x) => `<div class="sl-row">
+    <div class="sl-head"><a href="#/p/${esc(x.playerId)}/${esc(x.legs[0].stat)}"><b>${esc(x.name)}</b></a> <span class="sl-pick">${x.legs.map((l) => `${l.k}+ ${esc(state.stats[l.stat]?.short || l.stat)}`).join(' &amp; ')}</span>
+      <span class="sl-price" title="Our fair price">${odds(x.fair)}</span><span class="dim sl-game">${x.team} ${x.home ? 'v' : '@'} ${x.opp} · ${tipLabel(x.tipoff)}</span></div>
+    <p class="sl-why">Done both in the same game <b>${x.both} times in his last ${x.sample}</b>${x.lastDate ? ` (last on ${new Date(x.lastDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })})` : ''}. Our chance ${pct(x.chance, 1)}: <b>worth it at ${odds(x.betAt, 'up')} or bigger</b>.</p>
+    <p class="sl-data dim">Tonight on their own: ${x.legs.map((l) => `${l.k}+ ${esc(state.stats[l.stat]?.short || l.stat)} ${pct(l.p, 0)}`).join(', ')}${x.together > 1.15 ? ` · they tend to come together (${fmt(x.together, 1)}x as often as if unrelated)` : ''}</p>
   </div>`;
   const tr = sl.treble;
   const trebleCard = () => tr ? `<section class="card">
@@ -101,6 +108,11 @@ export async function renderLanding(view) {
       <div class="card-head"><h3>Long shots of the day</h3><span class="hint" style="margin:0">his record beats the price</span></div>
       <div class="sl-list">${sl.long.map(slRow).join('')}</div>
       <p class="hint">Bigger prices (about 5/2 to 10/1) where the player has done it at least 30% more often this season than the price implies, at least twice in his last 10, and the model isn't against it. They still lose most nights: small stakes. Players listed as game-time decisions, and anyone projected for well under his usual minutes, are left out.</p>
+    </section>` : ''}
+    ${sl.moon.length ? `<section class="card">
+      <div class="card-head"><h3>Moonshots</h3><span class="hint" style="margin:0">one player, two big numbers, one bet builder</span></div>
+      <div class="sl-list">${sl.moon.map(moonRow).join('')}</div>
+      <p class="hint">Bet builder ideas at about 10/1 to 100/1 from a player who has done both in the same game at least twice in his last 40, at least as often as our chance says, and is on his usual minutes tonight. The price shown is our fair price: DraftKings doesn't price these combinations, so build it on Sky or bet365 and back it only if they pay the "worth it" price or more. Most nights every one of these loses: tiny stakes.</p>
     </section>` : ''}
     ${sl.likely.length ? `<section class="card">
       <div class="card-head"><h3>Likely picks tonight</h3><span class="hint" style="margin:0">short prices he usually clears</span></div>
