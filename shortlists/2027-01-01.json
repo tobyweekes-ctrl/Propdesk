@@ -321,6 +321,26 @@
    "games": 33,
    "last10": 3,
    "firstSeen": "2027-01-01T20:52:14.330Z"
+  },
+  "1966|pa|23": {
+   "kind": "likely",
+   "playerId": "1966",
+   "name": "LeBron James",
+   "team": "PHI",
+   "opp": "MIL",
+   "home": false,
+   "gameId": "401910238",
+   "tipoff": "2027-01-02T01:00Z",
+   "stat": "pa",
+   "k": 23,
+   "price": 1.7272727272727273,
+   "need": 0.5789473684210527,
+   "model": 0.6078300000000003,
+   "chance": 0.5654913345864663,
+   "hits": 17,
+   "games": 25,
+   "last10": 7,
+   "firstSeen": "2027-01-01T22:19:20.230Z"
   }
  },
  "treble": null
