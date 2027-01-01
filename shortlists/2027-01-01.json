@@ -1,0 +1,267 @@
+{
+ "picks": {
+  "4433627|pr|20": {
+   "kind": "likely",
+   "playerId": "4433627",
+   "name": "Keyonte George",
+   "team": "UTA",
+   "opp": "BOS",
+   "home": true,
+   "gameId": "401910240",
+   "tipoff": "2027-01-02T02:30Z",
+   "stat": "pr",
+   "k": 20,
+   "price": 1.4444444444444444,
+   "need": 0.6923076923076923,
+   "model": 0.7347300000000001,
+   "chance": 0.6781879945054945,
+   "hits": 25,
+   "games": 33,
+   "last10": 7,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "4277905|ast|7": {
+   "kind": "likely",
+   "playerId": "4277905",
+   "name": "Trae Young",
+   "team": "WAS",
+   "opp": "SAS",
+   "home": true,
+   "gameId": "401910235",
+   "tipoff": "2027-01-01T22:00Z",
+   "stat": "ast",
+   "k": 7,
+   "price": 1.4444444444444444,
+   "need": 0.6923076923076923,
+   "model": 0.7320999999999999,
+   "chance": 0.6775304945054945,
+   "hits": 27,
+   "games": 34,
+   "last10": 7,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "5104157|reb|10": {
+   "kind": "likely",
+   "playerId": "5104157",
+   "name": "Victor Wembanyama",
+   "team": "SAS",
+   "opp": "WAS",
+   "home": false,
+   "gameId": "401910235",
+   "tipoff": "2027-01-01T22:00Z",
+   "stat": "reb",
+   "k": 10,
+   "price": 1.3636363636363638,
+   "need": 0.7333333333333333,
+   "model": 0.76908,
+   "chance": 0.7160795238095237,
+   "hits": 27,
+   "games": 33,
+   "last10": 9,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "4277905|ast|12": {
+   "kind": "long",
+   "playerId": "4277905",
+   "name": "Trae Young",
+   "team": "WAS",
+   "opp": "SAS",
+   "home": true,
+   "gameId": "401910235",
+   "tipoff": "2027-01-01T22:00Z",
+   "stat": "ast",
+   "k": 12,
+   "price": 7,
+   "need": 0.14285714285714285,
+   "model": 0.2051,
+   "chance": 0.1533158163265306,
+   "hits": 9,
+   "games": 34,
+   "last10": 2,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "5104157|pts|40": {
+   "kind": "long",
+   "playerId": "5104157",
+   "name": "Victor Wembanyama",
+   "team": "SAS",
+   "opp": "WAS",
+   "home": false,
+   "gameId": "401910235",
+   "tipoff": "2027-01-01T22:00Z",
+   "stat": "pts",
+   "k": 40,
+   "price": 5.5,
+   "need": 0.18181818181818182,
+   "model": 0.23031000000000004,
+   "chance": 0.18744762987012986,
+   "hits": 9,
+   "games": 33,
+   "last10": 2,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "3059318|moon|pts30+fg3m2": {
+   "kind": "moon",
+   "playerId": "3059318",
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "opp": "MIL",
+   "home": false,
+   "gameId": "401910238",
+   "tipoff": "2027-01-02T01:00Z",
+   "chance": 0.020865463422222223,
+   "legs": [
+    {
+     "stat": "pts",
+     "k": 30,
+     "p": 0.10997000000000003
+    },
+    {
+     "stat": "fg3m",
+     "k": 2,
+     "p": 0.11642999999999999
+    }
+   ],
+   "fair": 47.92608626822905,
+   "both": 7,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "3913176|moon|pts20+fg3m3": {
+   "kind": "moon",
+   "playerId": "3913176",
+   "name": "Brandon Ingram",
+   "team": "LAC",
+   "opp": "TOR",
+   "home": false,
+   "gameId": "401910237",
+   "tipoff": "2027-01-02T00:30Z",
+   "chance": 0.036207654,
+   "legs": [
+    {
+     "stat": "pts",
+     "k": 20,
+     "p": 0.19782
+    },
+    {
+     "stat": "fg3m",
+     "k": 3,
+     "p": 0.0969
+    }
+   ],
+   "fair": 27.618469840658552,
+   "both": 7,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "4397475|moon|pts15+fg3m5": {
+   "kind": "moon",
+   "playerId": "4397475",
+   "name": "AJ Green",
+   "team": "MIL",
+   "opp": "PHI",
+   "home": true,
+   "gameId": "401910238",
+   "tipoff": "2027-01-02T01:00Z",
+   "chance": 0.0393755816,
+   "legs": [
+    {
+     "stat": "pts",
+     "k": 15,
+     "p": 0.08857999999999998
+    },
+    {
+     "stat": "fg3m",
+     "k": 5,
+     "p": 0.11113000000000002
+    }
+   ],
+   "fair": 25.396450271098978,
+   "both": 7,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "4593125|moon|pts20+fg3m4": {
+   "kind": "moon",
+   "playerId": "4593125",
+   "name": "Santi Aldama",
+   "team": "DAL",
+   "opp": "HOU",
+   "home": false,
+   "gameId": "401910239",
+   "tipoff": "2027-01-02T01:30Z",
+   "chance": 0.019250306000000005,
+   "legs": [
+    {
+     "stat": "pts",
+     "k": 20,
+     "p": 0.07561000000000002
+    },
+    {
+     "stat": "fg3m",
+     "k": 4,
+     "p": 0.06365
+    }
+   ],
+   "fair": 51.94722618954731,
+   "both": 3,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "4066320|moon|pts25+reb6": {
+   "kind": "moon",
+   "playerId": "4066320",
+   "name": "Desmond Bane",
+   "team": "ORL",
+   "opp": "DET",
+   "home": false,
+   "gameId": "401910236",
+   "tipoff": "2027-01-02T00:30Z",
+   "chance": 0.021647101666666665,
+   "legs": [
+    {
+     "stat": "pts",
+     "k": 25,
+     "p": 0.16698000000000002
+    },
+    {
+     "stat": "reb",
+     "k": 6,
+     "p": 0.08975
+    }
+   ],
+   "fair": 46.195560745199074,
+   "both": 3,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  },
+  "3202|moon|reb6+ast8": {
+   "kind": "moon",
+   "playerId": "3202",
+   "name": "Kevin Durant",
+   "team": "HOU",
+   "opp": "DAL",
+   "home": true,
+   "gameId": "401910239",
+   "tipoff": "2027-01-02T01:30Z",
+   "chance": 0.028732691458730156,
+   "legs": [
+    {
+     "stat": "reb",
+     "k": 6,
+     "p": 0.23431
+    },
+    {
+     "stat": "ast",
+     "k": 8,
+     "p": 0.07648999999999999
+    }
+   ],
+   "fair": 34.803561700314,
+   "both": 4,
+   "sample": 40,
+   "firstSeen": "2027-01-01T19:29:14.468Z"
+  }
+ },
+ "treble": null
+}
