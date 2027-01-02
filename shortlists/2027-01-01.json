@@ -602,6 +602,26 @@
    "both": 2,
    "sample": 40,
    "firstSeen": "2027-01-02T00:19:42.792Z"
+  },
+  "4433192|pa|11": {
+   "kind": "likely",
+   "playerId": "4433192",
+   "name": "Tari Eason",
+   "team": "HOU",
+   "opp": "DAL",
+   "home": true,
+   "gameId": "401910239",
+   "tipoff": "2027-01-02T01:30Z",
+   "stat": "pa",
+   "k": 11,
+   "price": 1.7272727272727273,
+   "need": 0.5789473684210527,
+   "model": 0.7276899999999998,
+   "chance": 0.5954563345864661,
+   "hits": 20,
+   "games": 31,
+   "last10": 9,
+   "firstSeen": "2027-01-02T00:49:28.279Z"
   }
  },
  "treble": {
