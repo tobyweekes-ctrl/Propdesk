@@ -622,6 +622,26 @@
    "games": 31,
    "last10": 9,
    "firstSeen": "2027-01-02T00:49:28.279Z"
+  },
+  "4871144|pr|30": {
+   "kind": "likely",
+   "playerId": "4871144",
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "DAL",
+   "home": true,
+   "gameId": "401910239",
+   "tipoff": "2027-01-02T01:30Z",
+   "stat": "pr",
+   "k": 30,
+   "price": 1.6666666666666665,
+   "need": 0.6000000000000001,
+   "model": 0.6232299999999996,
+   "chance": 0.5843789285714285,
+   "hits": 18,
+   "games": 30,
+   "last10": 7,
+   "firstSeen": "2027-01-02T01:19:26.739Z"
   }
  },
  "treble": {
